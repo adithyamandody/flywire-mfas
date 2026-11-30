@@ -23,6 +23,23 @@ real cycles and zero connections used beyond their weight.
 | `celegans_min1_cycles.txt` | `mfas_data/worm_graph.csv` | 342 | 500 | 7,943 (6.29%) |
 | `larva_cycles.txt` | `mfas_data/larva_graph.csv` | 14,554 | 35,394 | 300,177 (11.79%) |
 | `hemibrain_cycles.txt` | `mfas_data/hemibrain_graph.csv` | 669,500 | 2,377,859 | 12,542,949 (**18.96%**) |
+| `cook_herm_cycles.txt` | `mfas_data/cook_herm_w2.csv` | 288 | 854 | 10,028 (8.52%) |
+| `cook_male_cycles.txt` | `mfas_data/cook_male_w2.csv` | 371 | 1,331 | 10,919 (**12.19%**) |
+| `cook_male_shared_cycles.txt` | `mfas_data/sc_male.csv` | 103 | 386 | 4,733 (8.16%) |
+| `white_shared_cycles.txt` | `mfas_data/rc_white.csv` | 87 | 237 | 4,951 (4.79%) |
+
+The last four are from `WORM_SEXES.md`. The two `shared` ones are restricted
+graphs -- the *C. elegans* male and the White 1986 hermaphrodite cut down to
+cells their comparison partner also has -- so their percentages are of the
+restricted total and are comparable only with each other's counterpart, never
+with a whole-animal figure. `mfas_code/restrict.py` rebuilds them from the
+cell lists in `cellsets/`.
+
+The male's 371 cycles forcing 1,331 units are what proves the one result in
+`WORM_SEXES.md` that needs no assumption about solver effort: that floor
+exceeds the backward weight of an actual ordering of every one of its five
+degree-preserving nulls, so the male connectome is more irreducibly recurrent
+than its own wiring statistics require.
 
 The *C. elegans* certificate is 97 cycles. For that connectome the floor it
 proves (262) equals the backward weight of the ordering in
