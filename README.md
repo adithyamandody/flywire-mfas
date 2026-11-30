@@ -212,6 +212,14 @@ the lower figure is the central brain's recurrence, not a weaker search.
 One claim does not survive: glutamate's backward bias is 1.40x in FlyWire and
 0.95x in hemibrain.
 
+Measuring both *C. elegans* sexes later added the one counterexample in the
+set: the male is provably **more** irreducibly recurrent than its own degree
+sequence requires (ratio 1.25, certified floor above every null's exhibited
+ceiling), where all four systems above are less. The same comparison shows
+the hermaphrodite rescored between 1986 and 2019 moves from 4.79% to 9.83%
+on the cells both reconstructions share — a reconstruction effect as large as
+the differences between systems. See [WORM_SEXES.md](WORM_SEXES.md).
+
 See [HEMIBRAIN.md](HEMIBRAIN.md); `mfas_code/build_hemibrain.py`,
 `mfas_code/hemibrain_bio.py` and `mfas_code/crosscheck.py` reproduce it.
 

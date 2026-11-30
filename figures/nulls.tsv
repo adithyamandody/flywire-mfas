@@ -1,5 +1,7 @@
 name	dens	real	null_mean	null_lo	null_hi	proved
-C. elegans	4.4	3.81	5.93	5.57	6.31	yes
+C. elegans herm (White 1986)	4.4	3.81	5.93	5.57	6.31	yes
+C. elegans herm (Cook 2019)	5.8	8.65	9.94	9.50	10.76	no
+C. elegans male (Cook 2019)	6.2	12.33	9.86	9.65	10.00	yes
 D. larva brain	20.0	13.06	19.43	19.36	19.52	no
 D. adult whole brain	41.4	15.46	19.64	19.63	19.64	no
 D. adult central brain	81.2	20.84	23.10	23.05	23.17	no

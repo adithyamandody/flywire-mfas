@@ -103,7 +103,16 @@ Recurrent processing, global workspace and integrated information theories
 disagree about almost everything except that feedforward sweeps are not
 enough. None of them has had a way to ask how much of a given nervous
 system's wiring is irreducibly recurrent, with a certificate, at whole-brain
-scale. This is that measurement, and it is now four points long.
+scale. This is that measurement, and it is now six points long.
+
+Two of those six arrived later and are written up separately, in
+`WORM_SEXES.md`: the *C. elegans* hermaphrodite and male as reconstructed by
+Cook et al. in 2019. They carry the result that most complicates the picture
+above — **the male is the one nervous system measured here that is provably
+*more* irreducibly recurrent than its own degree sequence requires**, where
+all four in the table are less. The same document shows that rescoring the
+hermaphrodite moves the measure by more than a factor of two, which is the
+sharpest limit yet on how much weight any single figure here will bear.
 
 The honest claim is structural: this is a property of wiring. Consciousness
 is the motivation for caring about the quantity, never a finding here — a

@@ -112,12 +112,21 @@ Raw counts (backward weight; total weight 6,875 / 300,177 / 12,542,949 /
    size story (hemibrain, 21.7k cells, above FlyWire, 136.6k cells). The real
    values 3.8 / 13.1 / 20.8 / 15.2 track it. Randomly wired graphs with these
    degree sequences would have produced the draft's table.
-2. **Real brains are less recurrent than chance, in all four.** Despite 3–55×
-   more reciprocal weight than their nulls, every connectome needs less
-   backward weight than a random graph of the same degrees. Local reciprocity
-   is high; global loop structure is low. That is a statement about wiring and
-   the null does not explain it away — but it is the opposite sign from
-   "brains accumulate recurrence".
+2. **Real brains are less recurrent than chance, in all four measured here.**
+   Despite 3–55× more reciprocal weight than their nulls, every connectome in
+   this run needs less backward weight than a random graph of the same
+   degrees. Local reciprocity is high; global loop structure is low. That is a
+   statement about wiring and the null does not explain it away — but it is
+   the opposite sign from "brains accumulate recurrence".
+
+   **This is no longer universal.** On 30 November 2026 two more systems were
+   measured (`WORM_SEXES.md`): the Cook et al. 2019 *C. elegans*
+   hermaphrodite at 0.87, and the **male at 1.25 — above its null, and proved
+   so**, its certified floor exceeding the exhibited ceiling of every one of
+   its nulls. Density does not explain it; the two sexes' nulls are
+   near-identical. That run also re-measured the White hermaphrodite through
+   the same pipeline and returned 0.63 against the 0.64 here, so the two sets
+   of numbers are comparable.
 3. **The residual does not follow size.** Ratios in size order: 0.64, 0.67,
    0.90, 0.79. Not monotone. In density order (worm, larva, FlyWire,
    hemibrain) they are monotone: 0.64, 0.67, 0.79, 0.90 — the denser the

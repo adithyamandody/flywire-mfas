@@ -116,9 +116,16 @@ Macaque sits at the extreme of the same progression, reached by the same route.
    the 29-area FLN graph. It is not evidence that primate cortex is more
    recurrent than an insect brain.
 2. **Recurrence measured this way is not scale-free.** Area-level and
-   neuron-level connectomes cannot be placed on one axis. The cross-species
-   comparison in `RECURRENCE_PAPER.md` is safe only because all four systems in
-   it are neuron-level; macaque must not be added to that table.
+   neuron-level connectomes cannot be placed on one axis. The comparison in
+   `RECURRENCE_PAPER.md` is safe only because every system in it is
+   neuron-level; macaque must not be added to that table.
+
+   This cuts both ways, and it is worth keeping in view: coarse-graining the
+   larva flipped its real/null ratio from 0.67 to 1.21, so aggregation is a
+   known way to push this ratio above 1. When the *C. elegans* male later
+   turned up at 1.25 (`WORM_SEXES.md`), this was the first explanation to
+   rule out — and it does not apply, because the male graph is at cell level
+   like every other row in that table.
 3. **A primate number needs primate neurons.** No directed neuron-level primate
    connectome exists. H01 human cortex was fragments (`H01_NOTE.md`); human MRI
    is undirected. Until such data exists the honest answer for primates is that

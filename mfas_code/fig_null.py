@@ -18,13 +18,15 @@ with open(src, newline="", encoding="utf-8") as f:
         rows.append(dict(name=name,dens=float(dens),real=float(real),
                          nm=float(nm),lo=float(lo),hi=float(hi),
                          proved=proved.strip()=="yes"))
-XMAX=26.0; L,R=210,700; TOP,RH=92,62
-H=TOP+RH*len(rows)+66; W=835
+# L is the left margin: row labels are right-anchored at L-12, and the
+# longest ("C. elegans herm (White 1986)") needs about 180px at 12.5pt.
+XMAX=26.0; L,R=250,740; TOP,RH=92,62
+H=TOP+RH*len(rows)+66; W=880
 x=lambda v: L+(R-L)*v/XMAX
 s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
    f'<rect width="{W}" height="{H}" fill="white"/>']
 s.append(f'<text x="24" y="30" {F} font-size="15" font-weight="bold" fill="{INK}">'
-         'Every nervous system is less recurrent than its own degree sequence allows</text>')
+         'Most nervous systems are less recurrent than their own degree sequence allows &#8212; one is not</text>')
 s.append(f'<text x="24" y="50" {F} font-size="11.5" fill="{GREY}">'
          'Share of synaptic weight that must point backward, real brain against '
          'degree-matched random graphs at equal solver effort.</text>')
@@ -51,7 +53,11 @@ for i,d in enumerate(rows):
     nlabx = max(x(d["nm"]), x(d["hi"])) + 7
     s.append(f'<text x="{nlabx:.1f}" y="{y+14:.0f}" {F} font-size="11" fill="{NULL}">{d["nm"]:.2f}%</text>')
     rat=d["real"]/d["nm"]
-    tag=f'{rat:.2f}×' + ("  proved" if d["proved"] else "")
+    # the proof can go either way: the worm is certified BELOW its null, the
+    # male ABOVE it, and a bare "proved" next to 0.64 and 1.25 would read as
+    # the same claim twice.
+    tag=f'{rat:.2f}×' + (("  proved " + ("above" if rat > 1 else "below"))
+                         if d["proved"] else "")
     s.append(f'<text x="{R+26}" y="{y+5:.0f}" {F} font-size="12" font-weight="bold" fill="{INK}">{tag}</text>')
 s.append('</svg>')
 open(out,"w",encoding="utf-8").write("\n".join(s))

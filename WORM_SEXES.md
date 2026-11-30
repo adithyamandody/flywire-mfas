@@ -157,5 +157,12 @@ SI 2 is at `wormwiring.org/si/`, released by the authors under the paper.
 `mfas_code/xlsx_read.py` reads the workbook; it is pure stdlib, like
 everything else here.
 
+Nothing above has to be re-run to be checked. Every floor is certified in
+`certificates/` (`cook_herm_cycles.txt`, `cook_male_cycles.txt`,
+`cook_male_shared_cycles.txt`, `white_shared_cycles.txt`) and every ceiling
+is proved by a committed ordering — `cook_herm_solution.csv` and
+`cook_male_solution.csv` at the root, the four restricted ones in
+`controls/`. The shared cell lists are in `cellsets/`.
+
 Data: Cook et al. 2019, *Nature* 571:63–71, SI 2 (corrected tables at
 wormwiring.org); White et al. 1986 via the OpenWorm Connectome Toolbox.
