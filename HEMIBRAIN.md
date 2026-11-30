@@ -206,25 +206,28 @@ connection never exceed that connection's weight, and the sum is weight that
 *must* point backward in any ordering whatsoever.
 
 ```
-cycles packed: 264,098 of length 2, 289,939 of length 3, 115,539 longer
+cycles packed: 264,098 of length 2, 289,939 of length 3, 115,463 longer
 connections used beyond their weight: 0   (must be 0)
-weight forced backward in any ordering  2,377,741
-UPPER BOUND on forward weight          10,165,208  (81.043%)
+weight forced backward in any ordering  2,377,859
+UPPER BOUND on forward weight          10,165,090  (81.042%)
 ```
 
 Independently re-checked with `check_bound.py`, which re-reads the graph and
-all 669,576 packed cycles, confirms every line is a real directed cycle and
-that no connection is over-used, and arrives at the same figure.
+all 669,500 packed cycles, confirms every line is a real directed cycle and
+that no connection is over-used, and arrives at the same figure. The packing
+itself is kept, as `certificates/hemibrain_cycles.txt`, so the floor can be
+re-checked in seconds rather than re-run for half an hour.
 
 | | our ordering | proved ceiling | gap |
 |---|---|---|---|
 | FlyWire | 84.824% | 86.979% | 2.15 points |
-| hemibrain | **79.132%** | **81.043%** | **1.91 points** |
+| hemibrain | **79.132%** | **81.042%** | **1.91 points** |
 
 So hemibrain's lower feedforward share is not our search falling short. Its
-ordering is within 1.91 points of anything that could ever exist, against 5.42
-for FlyWire. The central brain, with its sensory input cut away, really is
-that recurrent — there is almost nothing left to win there.
+ordering is within 1.91 points of anything that could ever exist, and
+FlyWire's is within 2.15 of its own — both searches are close to done. The
+central brain, with its sensory input cut away, really is that recurrent —
+there is almost nothing left to win there.
 
 ## Caveats
 

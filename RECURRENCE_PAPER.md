@@ -93,8 +93,8 @@ is not innocent.
 | nervous system | cells | conns/cell | floor | ceiling |
 |---|---|---|---|---|
 | *C. elegans*, whole [5] | 297 | 4.4 | **3.81%** | **3.81%** |
-| *D.* larva, whole brain [4] | 2,923 | 20.0 | 11.79% | 13.06% |
-| *D.* adult, central brain [3] | 21,737 | 81.2 | 18.94% | 20.84% |
+| *D.* larva, whole brain [4] | 2,923 | 20.0 | 11.79% | 13.11% |
+| *D.* adult, central brain [3] | 21,737 | 81.2 | 18.96% | 20.87% |
 | *D.* adult, whole brain [1] | 136,648 | 41.4 | 13.02% | 15.18% |
 
 In *C. elegans* the packing forces exactly 262 units backward and an ordering
@@ -211,13 +211,13 @@ optimisation found something a simpler statistic could not.
 
 - **Dataset effects are nearly half the between-system differences.**
   Restricting our FlyWire ordering to FlyWire's own central brain gives a
-  16.27% ceiling for the tissue where hemibrain certifies an 18.94% floor.
+  16.27% ceiling for the tissue where hemibrain certifies an 18.96% floor.
   Two reconstructions of the same tissue in the same species disagree by at
   least 2.7 points. Any cross-system difference smaller than about 3 points
   should be treated as indistinguishable from reconstruction method.
 - **The threshold is not a neutral choice.** Re-scoring at higher synapse
-  thresholds, the larva runs 13.06% → 5.89% between ≥2 and ≥10 while
-  hemibrain runs 20.84% → 17.07%. The datasets do not respond alike, so
+  thresholds, the larva runs 13.11% → 5.89% between ≥2 and ≥10 while
+  hemibrain runs 20.87% → 17.07%. The datasets do not respond alike, so
   fixing a nominal synapse count fixes a number rather than a meaning. The
   real/null comparison is more robust to this than the raw values, because
   the null is rebuilt from whatever graph the threshold produces.
@@ -300,11 +300,15 @@ repository's run-history tables, it is a record of that particular run.
 **Robustness of the floor.** Because any subset of a valid packing is itself a
 valid packing, the floor can be recomputed exactly for a damaged graph by
 dropping the cycles that use a deleted connection. Deleting 10% of
-connections at random costs 2.17 points of the FlyWire floor; deleting every
-connection below 11 synapses — 84% of them — still leaves 6.25% forced
-backward. The worm's floor, resting on 97 cycles rather than 1.6 million,
-reaches zero under the same treatment. The species ordering in the table
-above is preserved under every error model tested. See `ROBUSTNESS.md`.
+connections at random costs 2.17 points of the FlyWire floor and 2.74 of
+hemibrain's; deleting every connection below 11 synapses — 84% of FlyWire's
+connections — still leaves 6.25% forced backward in FlyWire and 11.87% in
+hemibrain. The worm's floor, resting on 97 cycles rather than hundreds of
+thousands, reaches zero under the same treatment. What survives tracks
+connections per cell rather than cell count, which is the same density
+ordering §3 finds behind the values themselves; the ordering of the systems
+in the table above is preserved under every error model tested. See
+`ROBUSTNESS.md`.
 
 ## 7. AI use declaration
 

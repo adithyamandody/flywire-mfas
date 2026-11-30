@@ -22,6 +22,7 @@ real cycles and zero connections used beyond their weight.
 | `celegans_min2_cycles.txt` | `mfas_data/worm_graph_w2.csv` | 97 | 262 | 6,875 (**3.81%**) |
 | `celegans_min1_cycles.txt` | `mfas_data/worm_graph.csv` | 342 | 500 | 7,943 (6.29%) |
 | `larva_cycles.txt` | `mfas_data/larva_graph.csv` | 14,554 | 35,394 | 300,177 (11.79%) |
+| `hemibrain_cycles.txt` | `mfas_data/hemibrain_graph.csv` | 669,500 | 2,377,859 | 12,542,949 (**18.96%**) |
 
 The *C. elegans* certificate is 97 cycles. For that connectome the floor it
 proves (262) equals the backward weight of the ordering in
@@ -33,10 +34,12 @@ Note which ordering: `worm_solution.csv` is the **one**-synapse graph and
 has 509 backward. `worm_solution_min2.csv` is the two-synapse graph and has
 262. An earlier version of this file named the wrong one.
 
-## The two large ones
+## The large ones
 
-The FlyWire and hemibrain packings are not stored here — they run to
-millions of cycles.
+The hemibrain packing is kept despite its size: 669,500 cycles, 22 MB, and
+`check_bound.py` verifies it in about five seconds. The FlyWire packing is
+not — at 1,596,274 cycles and 100 MB it is too large for this repository,
+and only the recipe below reproduces it.
 
 **Determinism has a limit that matters.** `bound3c` takes a time budget, and
 on a graph the size of FlyWire it hits that budget mid-pass: the run behind
@@ -49,8 +52,13 @@ exactly.
 
 ```
 CYCLEFILE=cycles.txt ./mfas_code/bound3c mfas_data/graph.csv 600 6
-CYCLEFILE=cycles.txt ./mfas_code/bound3c mfas_data/hemibrain_graph.csv 600 6
+CYCLEFILE=cycles.txt ./mfas_code/bound3c mfas_data/hemibrain_graph.csv 1800 6 3
 ```
+
+The stored hemibrain packing is the second command. Three 1800 s runs with
+different depth and pass settings gave 2,377,698, 2,377,859 and 2,373,094 —
+a spread of 0.04 points — so that graph's packing is near what this method
+reaches at this budget, and which run is kept matters little.
 
 The larval packing was run twice and gave identical cycle counts and an
 identical bound of 35,394 — but it finishes in under two seconds, so that

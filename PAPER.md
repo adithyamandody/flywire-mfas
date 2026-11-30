@@ -102,14 +102,14 @@ then longer cycles found by bounded search — yields:
 | connections | 5,657,719 | 1,764,123 |
 | total synaptic weight | 41,912,141 | 12,542,949 |
 | our forward weight | 35,551,576 (**84.824%**) | 9,925,483 (**79.132%**) |
-| weight forced backward in any ordering | 5,457,412 | 2,377,741 |
-| upper bound | 36,454,729 (**86.979%**) | 10,165,208 (**81.043%**) |
+| weight forced backward in any ordering | 5,457,412 | 2,377,859 |
+| upper bound | 36,454,729 (**86.979%**) | 10,165,090 (**81.042%**) |
 | remaining gap | **2.15 points** | **1.91 points** |
 
 Each packing is re-checked by a separate program that re-reads the graph,
 confirms every packed cycle is a genuine directed cycle, and confirms that no
-connection is used beyond its weight. For hemibrain this verified 669,576
-cycles (264,098 of length 2, 289,939 of length 3, 115,539 longer) with zero
+connection is used beyond its weight. For hemibrain this verified 669,500
+cycles (264,098 of length 2, 289,939 of length 3, 115,463 longer) with zero
 violations.
 
 ### 2.2 The ordering recovers the input-to-output axis
@@ -395,8 +395,9 @@ therefore behaves like a detector for recurrence, with a certificate
 attached.
 
 The hemibrain result sharpens this. Its ordering reaches only 79.13% against
-FlyWire's 84.82%, but it is within 1.91 points of its own proved ceiling
-rather than 5.42. The lower figure is not a weaker search: the central brain,
+FlyWire's 84.82%, yet it sits within 1.91 points of its own proved ceiling —
+no further from optimal than FlyWire's 2.15. The lower figure is not a
+weaker search: the central brain,
 with its sensory input severed and no optic lobe to supply easy feedforward
 weight, simply is more recurrent. Feedforward share is thus a property of a
 volume that can be measured and compared, provided the bound is computed
@@ -495,7 +496,12 @@ for FlyWire alone.
 **Code and data.** All analysis code is pure-stdlib Python or C with no
 external dependencies, in the repository above. Both orderings
 (`best_solution.csv`, `hemibrain_solution.csv`) are included, along with the
-scorer and bound verifier used to check every figure quoted here.
+scorer and bound verifier used to check every figure quoted here. The
+hemibrain cycle packing behind the 81.042% ceiling is included as
+`certificates/hemibrain_cycles.txt`, so that bound can be re-verified
+directly rather than re-derived; FlyWire's, at 1.6 million cycles, is too
+large to store and the command that reproduces it is given in
+`certificates/README.md`.
 
 **Use of AI assistance.** This work was carried out with Claude (Anthropic)
 throughout. Claude wrote the solver (`springrank.c`, `ilsg.c`, `tmerge.c`),

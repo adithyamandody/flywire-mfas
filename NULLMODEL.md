@@ -136,9 +136,15 @@ Raw counts (backward weight; total weight 6,875 / 300,177 / 12,542,949 /
   and hemibrain 2,614,328 (was 2,617,466; 20.84% vs 20.87%). Both confirmed by
   `score.py`. Saved as `runs/nullmodel/larva_real.ord.csv` and
   `runs/nullmodel/hemi_real.ord.csv`; the root solution files are untouched.
-* Hemibrain real floor from this 900 s run is 2,376,234 (18.94%), verified;
-  the 18.96% in the draft table is from a different run that I did not
-  re-check.
+* Hemibrain real floor from this 900 s run is 2,376,234 (18.94%), verified.
+  The 18.96% in the draft table came from a different run, and the two were
+  left unreconciled here. **Settled 30 November 2026** by a longer run whose
+  packing is now stored: 669,500 cycles forcing 2,377,859 units, a floor of
+  18.958%, verified by `check_bound.py` with zero invalid cycles and zero
+  over-used connections. That supersedes both figures, and the papers carry
+  18.96%. The 18.94% above stays as the record of what this parity run
+  achieved, since the real/null comparison depends on equal solver effort.
+  The certificate is `certificates/hemibrain_cycles.txt`.
 * **Real FlyWire floor.** The 1800 s `bound3c` run done here for parity packs
   5,291,688 units (12.63%), verified by `check_bound.py` with 0 non-cycles and
   0 over-used connections. That is well above the 9.76% in the draft table
