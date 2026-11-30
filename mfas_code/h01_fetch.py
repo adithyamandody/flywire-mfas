@@ -61,12 +61,15 @@ def one(args):
     for rec in records(shard):
         pre = rec.get("pre_synaptic_site") or {}
         post = rec.get("post_synaptic_partner") or {}
-        # base_neuron_id is the agglomerated NEURON a segment belongs to;
-        # neuron_id is the segment itself. Aggregating on neuron_id builds a
-        # graph of fragments, not of cells -- which is why nearly every pair
-        # came out unique. Fall back to the segment when the base is missing.
-        a = pre.get("base_neuron_id") or pre.get("neuron_id")
-        b = post.get("base_neuron_id") or post.get("neuron_id")
+        # `neuron_id` is the c3-AGGLOMERATED object; `base_neuron_id` is the
+        # finer pre-agglomeration segment. An earlier version of this file had
+        # that backwards and preferred the base id, which is the fragment.
+        # Checked against the schema and one shard: the two differ for 76.6%
+        # of records, and neuron_id yields 1.64M objects against
+        # base_neuron_id's 1.86M. Neither is a cell -- see H01_NOTE.md -- but
+        # neuron_id is the correct field, so it is the one used.
+        a = pre.get("neuron_id")
+        b = post.get("neuron_id")
         a = int(a) if a is not None else None
         b = int(b) if b is not None else None
         if a is None or b is None:
