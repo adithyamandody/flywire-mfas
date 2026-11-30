@@ -1,7 +1,7 @@
-# Most nervous systems are wired less recurrently than their own degree sequences require — the *C. elegans* male is not
+# Five of six nervous systems are wired less recurrently than their own degree sequences require — and the comparison moves with how the connectome was made
 
 **Adithya Mandody**, independent researcher.
-Draft, 27 November 2026. Code and data: https://github.com/adithyamandody/flywire-mfas
+Draft, 30 November 2026. Code and data: https://github.com/adithyamandody/flywire-mfas
 
 ---
 
@@ -11,34 +11,46 @@ Order the neurons of a connectome however you like and some synaptic weight
 still points backward. The minimum over all orderings is a property of the
 wiring, not of any algorithm — the share of connectivity that no feedforward
 hierarchy can account for. We measure it with certificates on both sides, a
-cycle packing below and an exhibited ordering above, in six nervous systems
-spanning two phyla. In the *Caenorhabditis elegans* hermaphrodite the two
-bounds meet exactly, at 3.81%. We first asked whether this quantity grows with nervous-system
-size, and report that **it does not**: degree-matched random graphs reproduce
-the entire pattern, including its non-monotone step, from network density
-alone. What survives that control is a different result, pointing the
-opposite way. Compared against random graphs carrying its own degree sequence
-under the same solver effort, **five of the six nervous systems we measured
-are less irreducibly recurrent than chance**, by ratios of 0.64 to 0.90.
-**The exception is the *C. elegans* male, at 1.25**, and it is the second
-comparison here settled by certificates rather than estimated: its proved
-floor exceeds the backward weight of an exhibited ordering of every one of
-its nulls. The hermaphrodite of the same species, scored by the same
-laboratory in the same study, is at 0.87, so density cannot account for the
-difference — the two sexes' nulls are near-identical.
-Zhao and Zhou reported this direction for the 297-node *C. elegans* network
-in 2016 [16], against a weaker null; we confirm it with a degree-preserving
-null, by weight rather than arc count, with certificates, and on connectomes
-orders of magnitude larger.
-This holds although the real connectomes carry three to fifty-five times more
-weight on reciprocated connections than their nulls do — the property that
-most directly forces backward weight. Most real nervous systems are therefore
-arranged so that their recurrence is unusually resolvable into a hierarchy,
-not unusually abundant; at least one is not. We also report how far this
-quantity moves under reconstruction: the same hermaphrodite scored by two
-laboratories thirty-three years apart gives 0.64 and 0.87, a shift comparable
-to the differences between systems, which bounds what any single number here
-can be taken to mean.
+cycle packing below and an exhibited ordering above, in fifteen
+nervous-system graphs spanning two phyla; in nine the two bounds meet
+exactly, so the quantity is known rather than bracketed, and in the
+*Caenorhabditis elegans* hermaphrodite it is 3.81%. We first asked whether it
+grows with nervous-system size, and report that **it does not**:
+degree-matched random graphs reproduce the whole pattern from density alone.
+What survives that control points the opposite way. Against random graphs
+carrying its own degree sequence at equal solver effort, **five of the six
+whole nervous systems we measured are less irreducibly recurrent than
+chance**, by ratios of 0.64 to 0.90, although they carry three to fifty-five
+times more weight on reciprocated connections — the structure that most
+directly forces backward weight. **The exception is the *C. elegans* male at
+1.25**, proved rather than estimated: its certified floor exceeds the
+backward weight of an exhibited ordering of every one of its nulls, while the
+hermaphrodite of the same study is at 0.87 with a near-identical null. Zhao
+and Zhou reported this direction for the 297-node *C. elegans* network in
+2016 [16] against a weaker null; we confirm it with a degree-preserving null,
+by weight rather than arc count, with certificates, and at far larger scale.
+
+**The rest of the paper asks how far that comparison can be trusted, and the
+answer is less far than we assumed.** Nine further graphs — one *C. elegans*
+brain reconstructed eight times across development [18], plus the 1986
+reconstruction of the same volume — put five more nervous systems provably
+above their nulls, the newborn at **1.68**, further above than the male. Two
+of the eight are isogenic adults of the same age: they differ by 0.96 points
+of recurrence and **0.116** in the ratio, one above its null and the other
+below. That is the first error bar this measurement has had, and two
+reconstructions of the same volume differ by twice it. Raising the synapse
+threshold is worse again, because thinning costs a null its cycles faster
+than it costs a real graph its reciprocity: an adult brain cut to a
+newborn's density sits **further** above its null than the newborn does, so
+the apparent developmental trend is withdrawn rather than reported, and on
+the three whole-animal *C. elegans* connectomes the same sweep **reverses
+two** — at five synapses the hermaphrodite we certify as below its null is
+not below it, and Cook's is provably above. Irreducible recurrence is a
+property of a nervous system; its ratio to chance is a property of a
+connectome as reconstructed and thresholded. What survives is the matched
+difference — male minus hermaphrodite, one study and one cut, is +0.38,
++0.53 and +0.73 at two, three and five synapses — and that, not any absolute
+ratio, is what we ask to be read as a result.
 
 ---
 
@@ -68,9 +80,14 @@ weak null here, because reversing arcs destroys the degree sequence along
 with everything else; a degree-preserving null is the harder test, and the
 one we use.
 
-This paper reports that measurement in six nervous systems, and the result
-of subjecting it to the obvious control. It is a companion to work on a single
-connectome [14], which established the ordering method on the adult
+This paper reports that measurement in six whole nervous systems, the result
+of subjecting it to the obvious control, and then — in nine further graphs of
+one *C. elegans* brain, eight of them a developmental series by one
+laboratory — the result of subjecting the control itself to the three
+questions a connectomics comparison always has to answer: how much does this
+move between two individuals, between two reconstructions of the same tissue,
+and with where the synapse threshold is put. It is a companion to work on a
+single connectome [14], which established the ordering method on the adult
 *Drosophila* brain.
 
 ## 2. The measurement
@@ -169,7 +186,7 @@ partly an artefact of how hard each group looked. We report the density
 ordering as the best description of the original four and explicitly do not
 offer it as a law.
 
-### 3.3 Against its own degree sequence, most brains are less recurrent — one is not
+### 3.3 At a threshold of two synapses, five of these six are less recurrent than their own degree sequences
 
 The same table, read down its last two columns, gives the result that does
 survive (Figure 1):
@@ -184,8 +201,22 @@ survive (Figure 1):
 | ***C. elegans* male (Cook 2019)** | **1.25** | **proved above** |
 
 Five of the six are less irreducibly recurrent than random graphs built from
-their own degrees, by 10% to 36%. **The sixth is not, and it is the one case
-where the excess is certified rather than estimated.**
+their own degrees, by 10% to 36%. **The sixth is not, and its excess is
+certified rather than estimated.** It is the only whole animal here that goes
+that way — but §3.4 measures nine more *C. elegans* brains, five of which are
+also provably above their nulls and one of which is further above than the
+male is, so this is not a line between one odd connectome and the rest.
+
+**Read the threshold in the heading as part of the claim.** §4 reports the
+same three whole-animal *C. elegans* graphs re-measured at ≥3 and ≥5
+synapses, nulls rebuilt each time: every ratio rises, and at ≥5 the White
+hermaphrodite is no longer below its null and Cook's is provably above it.
+The table below is what these six connectomes do when every one is cut at two
+synapses, which is the convention the FlyWire challenge graph fixes and the
+only basis on which they have ever been compared. It is not what the animals
+do. The comparison that does survive re-thresholding is the matched one —
+male against hermaphrodite, same study, same cut — which keeps its sign and
+grows at every threshold tried.
 
 The male matters more than a sixth data point because of what it is not. It
 is not a density effect: the two sexes' null ceilings are 9.86% and 9.89%,
@@ -220,7 +251,120 @@ smaller but much harder to explain away. We also measure weight rather than
 arc count, and the result holds on three connectomes that did not exist when
 they wrote.
 
-### 3.4 And it holds against the reciprocity they carry
+### 3.4 One brain, nine times: a developmental series and an error bar
+
+Every row of §3.1 is a single measurement of a single connectome, and none of
+them has an error bar, because until now there was nothing to put one on.
+Witvliet et al. [18] reconstructed the *C. elegans* brain **eight times** —
+the same volume in eight isogenic animals from 0 to 50 hours after birth, one
+laboratory, one method — and the same distribution carries White's adult head
+of that volume, reconstructed in 1986. These are brains and not whole
+animals, so the percentages below belong to this table and not beside §3.1's.
+
+| | age | cells | conns/cell | real | null ceiling | real/null | |
+|---|---|---:|---:|---:|---|---:|---|
+| Witvliet 1 | ~0 h | 149 | 2.17 | 6.517% | 3.886% [3.55–4.27] | **1.677** | proved above |
+| Witvliet 2 | ~5 h | 168 | 2.68 | 6.324% | 4.897% [4.49–5.51] | **1.291** | proved above |
+| Witvliet 3 | ~8 h | 176 | 2.87 | 6.786% | 5.071% [4.50–5.55] | **1.338** | proved above |
+| Witvliet 4 | ~16 h | 184 | 3.27 | 8.159% | 5.778% [4.86–6.87] | **1.412** | proved above |
+| Witvliet 5 | ~23 h | 198 | 3.96 | 7.177% | 6.178% [5.43–6.97] | **1.162** | proved above |
+| Witvliet 6 | ~27 h | 209 | 4.18 | 6.439% | 6.171% [5.52–6.89] | 1.043 | |
+| Witvliet 7 | ~50 h | 216 | 5.68 | 7.611% | 7.906% [7.27–8.40] | 0.963 | |
+| Witvliet 8 | ~50 h | 215 | 5.82 | 8.570% | 7.948% [7.29–8.78] | 1.078 | |
+| White 1986 | adult | 212 | 4.33 | 3.788% | 4.932% [3.97–5.62] | 0.768 | |
+
+Eight of the nine are **exact**: the packing forces precisely what an
+ordering achieves, so those rows carry no residual uncertainty at all. Only
+Witvliet 7 is bracketed, by three units of weight out of 6,491.
+
+**Two of these animals are the same experiment run twice.** Datasets 7 and 8
+are isogenic adults of the same age, the same volume, the same study.
+Everything that could be held fixed was held fixed, and they differ by
+**0.96 points of irreducible recurrence and 0.116 in the ratio** — with one
+above its null and the other below. That is the first error bar this project
+has, and §4 quotes every difference in this paper against it. Two animals
+give a range rather than a standard deviation; it is nonetheless measured
+rather than argued, and one effect §4 had been treating as a firm limit —
+the 0.15 the hermaphrodite's ratio moves between its two reconstructions —
+turns out to be only 1.3 times it, which is not firm enough to carry the
+weight that draft put on it.
+
+**Five of these brains are proved above their nulls**, by the same shortcut
+that settles the male in §3.6: the certified floor exceeds the backward
+weight of an ordering we exhibit for every one of that graph's nulls. For
+these five the ensemble was quadrupled to twenty rewirings, since a proof of
+this kind is against the ensemble drawn and its worst case grows with its
+size. All five survive, and every margin shrinks: 2.25 to 1.54 points in the
+newborn, 0.21 to 0.15 at 23 hours. Because rewiring preserves total weight,
+both sides share a denominator and the margins can be given in raw units —
+55 against 42 in the newborn, 243 against 238 at 23 hours, which is five
+units of weight. The ratios do not move: recomputing each null mean over all
+twenty changes them by at most 0.028. The newborn's 1.677 is the most extreme
+value among the connectomes as published, in either direction, and its
+certificate is 24 cycles — small enough to check by hand.
+
+**The ratio falls as the animal matures**, from 1.677 at birth to 1.043,
+0.963 and 1.078 in the adults; Spearman correlation with age is −0.862. We
+do not report that as a developmental result, for the reason that has already
+cost this paper two claims. The brain also gets denser as it ages, the ratio
+falls against connections per cell at Spearman −0.833, and age and density
+are themselves correlated at Spearman **+0.994** across these eight animals.
+In this series *older* and *denser* are very nearly the same variable, and no
+correlation over eight points can separate them.
+
+So we ran the control. Each adult was re-measured at raised synapse
+thresholds, putting it at the density of a younger brain, with its nulls
+rebuilt from the thinned graph and the same solver budget throughout.
+Thinning is not a model of growing up — it keeps an adult's strongest
+connections rather than the ones it had not yet grown — but it answers the
+question actually at issue: is a graph of that density, from this
+reconstruction, above its null?
+
+| young brain, as published | adult thinned to that density | difference |
+|---|---|---:|
+| Witvliet 1, 2.17 conns/cell, **1.677** | adult 7 at ≥6 synapses, 2.14, **1.969** | −0.29 |
+| Witvliet 2, 2.68, 1.291 | adult 7 at ≥5, 2.62, 1.454 | −0.16 |
+| Witvliet 3, 2.87, 1.338 | adult 8 at ≥5, 2.78, 1.752 | −0.41 |
+| Witvliet 4, 3.27, 1.412 | adult 8 at ≥4, 3.26, 1.507 | −0.10 |
+| Witvliet 5, 3.96, 1.162 | adult 7 at ≥3, 3.98, 1.141 | +0.02 |
+| Witvliet 6, 4.18, 1.043 | adult 8 at ≥3, 4.10, 1.308 | −0.27 |
+
+In five of the six pairs (Figure 2) the thinned adult sits **above** the
+young brain of the same density; in the sixth the two differ by 0.02, far
+inside the 0.116 individual-variation floor. All ten thinned graphs are proved above their
+nulls, and the sparsest two reach 1.969 and 2.103 — higher than the newborn.
+**An adult brain cut down to a newborn's density is further above its null
+than the newborn is**, so nothing in the age trend requires an immature
+nervous system. The developmental reading is withdrawn; the series is
+reported as a measurement of how far this ratio moves, not of maturation.
+
+**That costs more than this section.** Adult 8's ratio runs 1.078, 1.308,
+1.507, 1.752, 1.699 and 2.103 as the threshold rises from two synapses to
+seven; adult 7's runs 0.963 to 1.969. An earlier draft of §4 asserted that
+the real/null comparison is more robust to the synapse threshold than the raw
+values are, because the null is rebuilt from whatever graph the threshold
+produces. **That is false.** Thinning a graph collapses its null's recurrence
+far faster than its own — real graphs hold six to eight times their nulls'
+reciprocated weight at every density we tested, so the real side keeps its
+short cycles while a sparse random graph runs out of cycles altogether — and
+the ratio climbs steeply. We withdraw the claim in §4, and the ratio is
+reported throughout as a property of a graph as reconstructed and
+thresholded, not of a nervous system.
+
+The last row of this section's first table is a third kind of control.
+NemaNode's White adult and Witvliet's two adults are reconstructions of the
+same part of the same animal
+thirty-three years apart, and they share 210 cells of 212 and 215, so unlike
+§4's White/Cook comparison they need no restriction at all. Witvliet scored
+31% and 34% more connections per cell and irreducible recurrence slightly
+more than doubled, 3.788% against 7.611% and 8.570%. The ratio moved 0.25 from the
+mean of the two adults — more than twice the difference between those adults
+themselves. It also rules out any simple density story in the other
+direction: at 4.33 connections per cell the White adult is sparser than
+Witvliet 6 and denser than Witvliet 5, both of which sit far above it, so
+sparseness alone does not raise this ratio.
+
+### 3.5 And it holds against the reciprocity they carry
 
 This is not a consequence of real brains having less of the structure that
 forces backward weight. They have far more of it. Weight on reciprocated
@@ -240,16 +384,28 @@ five systems below their nulls carry three to fifty-five times more of it and
 still finish with less irreducible recurrence. Whatever arrangement achieves
 that has to overcome the reciprocity rather than avoid it.
 
-The male is the informative case again. It carries the most reciprocated
-weight of any *C. elegans* graph here, 31.5%, and it is the one system that
-does **not** finish below its null. Read together, the five below-null
-systems look like brains that carry heavy reciprocity and arrange it so a
-hierarchy can still absorb it; the male looks like one that does not. We
-report the pattern and do not claim to explain it.
+The male is the informative case among the six. It carries the most
+reciprocated weight of any *C. elegans* graph here, 31.5%, and it is the one
+of the six that does **not** finish below its null. Read together, the five
+below-null systems look like brains that carry heavy reciprocity and arrange
+it so a hierarchy can still absorb it; the male looks like one that does not.
+We report the pattern and do not claim to explain it.
 
-### 3.5 How much of this is proved
+The excess is not what separates them, though, because the nine graphs of
+§3.4 carry the same excess and mostly finish above their nulls: 15.2% to
+23.8% real against 1.0% to 4.6% in their nulls, four to fifteen times. It
+survives thinning too — a real graph holds six to eight times its nulls'
+reciprocated weight at every density tested in §3.4's control — which is
+precisely why thinning drives the ratio up. The null runs out of cycles as it
+is thinned and the real graph does not.
 
-Two comparisons are settled by certificates, and they point opposite ways.
+### 3.6 How much of this is proved
+
+Most of the real-against-null comparisons in this paper are now settled by
+certificates on both sides, and they point in both directions. The shortcut
+is the same each time: a certified floor is a lower bound on every ordering
+of the real graph, an exhibited ordering is an upper bound for a null, and
+when the one clears the other no assumption about solver effort enters.
 
 For the White hermaphrodite, every null's floor (4.64–5.24%) exceeds the
 worm's exact ceiling of 3.81%, so no ordering of any null can be as
@@ -263,16 +419,33 @@ nulls. The same holds on shared cells alone, floor 8.156% against 7.501%.
 Both sides of each statement are certificates, so neither depends on how hard
 the solver was run.
 
-For the remaining four the comparison is between ceilings at equal solver
-effort — the same initialiser, search and time budget on real and null alike.
+§3.4 adds fifteen more, all in the male's direction: five of the eight
+developing brains, against twenty nulls each rather than five, and all ten
+thinned graphs of the matched-density control. In the control's ten, floor
+meets ceiling in every case, so those real values are exact rather than
+bracketed and the ratios cannot be artefacts of a weak search on the real
+side.
+
+**A proof of this kind is against the ensemble actually drawn.** Its worst
+case grows with the ensemble, which is why the five developing brains were
+re-run at twenty nulls; all five survived and every margin shrank, two of
+them to three and five units of weight (§3.4). Nothing here claims a real
+floor exceeds the ceiling of every rewiring that exists, only of every
+rewiring we drew and solved. A referee who wants more should ask for a larger
+ensemble, which is cheap on graphs this size, rather than for a stronger
+claim.
+
+For the four remaining systems of §3.1 the comparison is between ceilings at
+equal solver effort — the same initialiser, search and time budget on real
+and null alike.
 That is an estimate, not a proof. It would be wrong only if the solver were
 systematically several points worse on random graphs than on real ones;
 replicate spread is 0.16 points or less outside the worm, and the runs were
 near-flat at their budgets. The floor shortcut is unavailable here because
-rewiring destroys reciprocity (§3.4), and cycle packing is a weak certificate
+rewiring destroys reciprocity (§3.5), and cycle packing is a weak certificate
 on a graph with few 2-cycles.
 
-### 3.6 The orderings recover each animal's axis
+### 3.7 The orderings recover each animal's axis
 
 Computed from wiring alone; the class labels used to read the result off are
 published annotations [2,5] and were never available to the solver. Median
@@ -301,18 +474,38 @@ optimisation found something a simpler statistic could not.
   Two reconstructions of the same tissue in the same species disagree by at
   least 2.7 points. Any cross-system difference smaller than about 3 points
   should be treated as indistinguishable from reconstruction method.
-- **The same animal, rescored, moves this measure further than most
-  between-system differences do.** Restricted to the 273 cells both
-  reconstructions contain, the *C. elegans* hermaphrodite reads 4.79% in
-  White et al. [5] and 9.83% in Cook et al. [17]: Cook scored about 50% more
-  connections among the same cells, and irreducible recurrence followed. The
-  real/null ratio moves correspondingly, 0.78 to 0.93. That shift is of the
-  same order as the sex difference we report (1.01 to 1.22 on shared cells),
-  which is the sharpest limit on reading any single ratio here. The sex
-  comparison survives it only because both sexes come from one laboratory,
-  one method and one study; the male has been reconstructed once, ever, so
-  what §3.5 proves is a statement about this male connectome against its own
-  nulls, not about males.
+- **Two genetically identical animals set the floor under every difference
+  in this paper.** The
+  two ~50 h adults of §3.4 are isogenic, the same age, the same volume, one
+  laboratory, one method, one study. They read 7.61% and 8.57% — **0.96
+  points** — and 0.963 and 1.078 against their nulls, a difference of
+  **0.116**. One of the two is above its null and the other below, so even
+  the *sign* of this paper's central comparison is not stable between two
+  worms that differ by nothing anyone can name. Two animals give a range and
+  not a standard deviation, but it is a measured floor rather than an argued
+  one, and every difference below is quoted against it.
+- **The same animal, rescored, moves this measure about as far as one animal
+  differs from another.** Restricted to the 273 cells both reconstructions
+  contain, the *C. elegans* hermaphrodite reads 4.79% in White et al. [5] and
+  9.83% in Cook et al. [17]: Cook scored about 50% more connections among the
+  same cells, and irreducible recurrence followed. The real/null ratio moves
+  correspondingly, 0.78 to 0.93 — a shift of 0.15, which is 1.3 times the
+  individual-variation floor above. An earlier draft of this paper offered
+  that shift as the sharpest limit on reading any single ratio; it is not,
+  and the claim is withdrawn. Measured against the same floor, the sex
+  difference on shared cells (0.21) is 1.8 times individual variation and the
+  whole-animal sex difference (0.38) is 3.3 times it. The whole-animal sex
+  comparison therefore survives this control comfortably and the shared-cell
+  one only marginally. Both survive at all only because the two sexes come
+  from one laboratory, one method and one study; the male has been
+  reconstructed once, ever, so what §3.6 proves is a statement about this
+  male connectome against its own nulls, not about males.
+- **The two reconstructions of the adult head move it further still.**
+  NemaNode's White adult and Witvliet's two adults cover the same volume and
+  share 210 cells of 212 and 215, so they need no restriction to compare.
+  They read 0.768 against 0.963 and 1.078 — 0.25 from the mean of the two,
+  more than twice the difference between those two adults. Reconstruction
+  moves this ratio more than individuals do.
 - **Restricted graphs are comparable only with each other.** Cutting a
   connectome down to a shared cell set changes its denominator and its
   density, so the 4.79%, 9.83%, 10.52% and 8.16% figures above belong with
@@ -320,9 +513,49 @@ optimisation found something a simpler statistic could not.
 - **The threshold is not a neutral choice.** Re-scoring at higher synapse
   thresholds, the larva runs 13.11% → 5.89% between ≥2 and ≥10 while
   hemibrain runs 20.87% → 17.07%. The datasets do not respond alike, so
-  fixing a nominal synapse count fixes a number rather than a meaning. The
-  real/null comparison is more robust to this than the raw values, because
-  the null is rebuilt from whatever graph the threshold produces.
+  fixing a nominal synapse count fixes a number rather than a meaning. **The
+  real/null ratio is worse, not better.** An earlier draft argued the ratio
+  was the more robust of the two, because the null is rebuilt from whatever
+  graph the threshold produces; §3.4 shows it is not. Raising the threshold
+  from two synapses to seven moves one *C. elegans* brain from 0.963 to
+  1.969 and another from 1.078 to 2.103, far further than the raw values
+  move, because a thinned random graph loses its cycles faster than a thinned
+  real one loses its reciprocity. Every ratio in this paper is therefore a
+  property of a graph as reconstructed and thresholded. Comparing two of them
+  is safe only where reconstruction and density are matched, which is true of
+  the two Cook sexes and of no other pair here.
+- **The same sweep on this paper's own whole-animal rows reverses two of
+  them.** Rebuilding the nulls at each threshold rather than re-scoring an
+  existing ordering, the three whole-animal *C. elegans* connectomes give:
+
+  | real/null | ≥2 | ≥3 | ≥5 |
+  |---|---:|---:|---:|
+  | White 1986 hermaphrodite | **0.625** proved below | **0.712** proved below | 1.111 |
+  | Cook 2019 hermaphrodite | 0.872 | 0.921 | **1.431** proved above |
+  | Cook 2019 male | **1.252** proved above | **1.446** proved above | **2.159** proved above |
+
+  Each of those nine graphs got its own five nulls and its own solve, so
+  every column is made the same way; the ≥2 column is that sweep's baseline
+  and not the published figure, which is why the White hermaphrodite reads
+  0.625 here against 0.64 in §3.3. The difference is the null draw and the
+  equal-effort re-solve, 0.02 in all, and it corrects nothing.
+
+  Every row rises, by 0.49 to 0.91. The White hermaphrodite — the system §3.6
+  certifies as *below* its null — is no longer below it at ≥5 synapses; its
+  nulls there span 1.04–2.38%, so 1.111 is not a reversal so much as the
+  disappearance of the result. Cook's hermaphrodite does reverse outright,
+  from 0.872 to a **proved** 1.431. **The headline of this paper is therefore
+  a statement at a threshold of two synapses and not a statement about these
+  animals**, and we say so in §3.3 rather than in a footnote.
+- **What does survive the sweep is the matched comparison.** The male minus
+  the hermaphrodite, both from one study and both thresholded alike, is
+  +0.380 at ≥2, +0.525 at ≥3 and +0.728 at ≥5 — same sign at every threshold,
+  and growing. That is the pattern to take from §3.4 and this bullet
+  together: absolute ratios are properties of a thresholded reconstruction
+  and travel badly, while a difference between two graphs built and cut the
+  same way travels well. The sex result is reported because it is of the
+  second kind.
+
 - **The denominators differ structurally.** Weight outside any strongly
   connected component can never be backward. That is 50.8% of the worm, 5.0%
   of the larva and 1.0% of hemibrain, so the raw percentages are fractions of
@@ -332,12 +565,22 @@ optimisation found something a simpler statistic could not.
   pure sink. Removing it, the same certified floor of 262 reads 4.78% rather
   than 3.81%. The 3.81% is exact for the graph as defined; the graph includes
   a modelling convenience.
-- **Six systems, three *Drosophila* and three *C. elegans*.** No trend should
-  be fitted to this. The real/null ratio is monotone in density across the
-  original four and is not across six, and it is not monotone in size under
-  either count; with six points, two of them a second reconstruction of a
-  species already present, that is an observation and not a finding.
-  Mammalian cortex [13] is the point that would matter.
+- **Six whole systems, three *Drosophila* and three *C. elegans*.** No trend
+  should be fitted to this. The real/null ratio is monotone in density across
+  the original four and is not across six, and it is not monotone in size
+  under either count; with six points, two of them a second reconstruction of
+  a species already present, that is an observation and not a finding. The
+  nine graphs of §3.4 do not help: they are one brain region of one species,
+  eight of them one developmental series, so they add replicates and controls
+  rather than systems. Mammalian cortex [13] is the point that would matter.
+- **Thinning is not development, and this paper does not claim it is.**
+  §3.4's control removes an adult's weakest connections; a newborn is missing
+  connections it has not yet grown. The control therefore shows that a graph
+  of that density from that reconstruction sits above its null, which is
+  enough to withdraw the developmental reading, and is not enough to
+  establish that density *causes* the age trend. What would settle it is a
+  second developmental series from a different laboratory, which does not
+  exist.
 - **This is wiring, not dynamics.** Nothing here measures what any circuit
   computes.
 
@@ -349,12 +592,22 @@ weaker null and without certificates [16]: how much of a nervous system's
 connectivity is irreducible to any hierarchy, at whole-organism scale.
 
 The direction of the result is worth stating carefully, because it is not the
-one we expected. These nervous systems are not unusually recurrent for their
-wiring statistics — they are unusually *resolvable*, carrying more
-reciprocity than chance while still admitting a more feedforward arrangement
-than chance allows. If recurrence is the substrate those theories require,
-then whatever makes it special is not its quantity, since by that measure
-brains have less of it than random graphs with the same degrees.
+one we expected. The six whole nervous systems here are, with one exception,
+not unusually recurrent for their wiring statistics — they are unusually
+*resolvable*, carrying more reciprocity than chance while still admitting a
+more feedforward arrangement than chance allows. If recurrence is the
+substrate those theories require, then whatever makes it special is not its
+quantity, since by that measure these brains have less of it than random
+graphs with the same degrees.
+
+That sentence has to be read with §3.4 beside it. Whether a given connectome
+lands above or below its own degree sequence turns out to depend on how
+deeply it was reconstructed and where the synapse threshold was put, by more
+than it depends on which animal it came from. A theory that wanted to rest on
+the sign of this comparison would be resting on the reconstruction. What the
+certificates give such a theory is the quantity itself — an exact 3.81% in
+one nervous system, bracketed elsewhere — and an honest account of how far it
+moves.
 
 We make no claim that any of these animals is conscious. A fly is not
 conscious in any settled sense and a worm certainly is not. This is a
@@ -375,6 +628,18 @@ whose documentation states its edge directions are undocumented, was
 discarded after 29% of its reciprocal pairs were found to carry exactly equal
 weights. Self-loops dropped, connections below two synapses discarded.
 
+The developmental series of §3.4 is the NemaNode export published with
+Witvliet et al. [18] — eight reconstructions of the *C. elegans* brain and,
+in the same distribution and the same volume, White's adult head. These are
+head reconstructions, not whole animals, so their percentages are comparable
+with each other and not with the whole-animal rows of §3.1. They name each
+body-wall muscle individually; muscle takes 8–19% of weight and sends none,
+which depresses the raw percentages but not the real/null ratio, because
+rewiring preserves out-degree and so leaves muscle a pure sink in the nulls
+too. NemaNode's White adult carries muscle connectivity added by the Zhen lab
+in 2020 and is used here as a second reconstruction of that head, which is
+what it is.
+
 **Nulls.** `mfas_code/rewire.py`, double-edge swaps at ten attempts per
 connection, rejecting self-loops and duplicates, weights travelling with
 their source. Each generated file is re-read and asserted to have identical
@@ -390,8 +655,9 @@ and budgets so the ceilings are comparable.
 **Verification.** Every ordering re-scored by an independent implementation
 that re-reads graph and ordering from disk and shares no code with the
 solver; every packing re-verified cycle by cycle. The *C. elegans* and larval
-packings are in `certificates/`; the FlyWire packing runs to 1.6 million
-cycles and is regenerated rather than stored.
+packings are in `certificates/` and the nine developmental ones in
+`development/certificates/` beside the orderings they bracket; the FlyWire
+packing runs to 1.6 million cycles and is regenerated rather than stored.
 
 **A correction to [14].** The FlyWire floor reported there as 9.76% came from
 a packing whose 3-cycle sweep hit its time limit after 108,374 of 136,648
@@ -449,6 +715,7 @@ claim cannot be delegated to a model.
 15. FlyWire Connectome MFAS Challenge. https://codex.flywire.ai/app/mfas_challenge?dataset=fafb
 16. Zhao J-H, Zhou H-J. Feedback arcs and node hierarchy in directed networks. *Chinese Physics B* **26**(7), 078901 (2017). arXiv:1612.05347.
 17. Cook SJ, et al. Whole-animal connectomes of both *Caenorhabditis elegans* sexes. *Nature* **571**, 63–71 (2019).
+18. Witvliet D, et al. Connectomes across development reveal principles of brain maturation. *Nature* **596**, 257–261 (2021).
 
 ---
 
@@ -460,9 +727,24 @@ claim cannot be delegated to a model.
   withdrawn in §3.2 rather than hedged. The surviving result is the opposite
   sign and better controlled. Do not let it drift back; the size framing is
   not supported.
-- **Only the worm comparison is proved.** §3.5 says so. If a referee presses
-  on the other three, the answer is more solver budget on the nulls, not a
-  stronger claim.
+- **The male's uniqueness lasted one afternoon.** The 30 November draft put
+  "the *C. elegans* male is not" in the title. The Witvliet series measured
+  the same day found five more systems proved above their nulls, one of them
+  further above than the male. The title and abstract were rewritten rather
+  than qualified. The male's own numbers never moved, and the
+  male/hermaphrodite pair is still the only ratio comparison here that holds
+  reconstruction *and* density fixed — that is what to defend, not primacy.
+- **§3.4's control cuts against this paper's own interest, which is why it
+  is in it.** Thinning an adult to a newborn's density puts it *further*
+  above its null than the newborn. That killed a clean developmental story
+  and forced the withdrawal of the §4 claim that the ratio is robust to the
+  synapse threshold. Do not let either drift back. If a referee likes the
+  developmental trend, the answer is that it is confounded with density at
+  Spearman +0.994 and the control went the wrong way.
+- **What would actually settle the developmental question** is a second
+  developmental series from another laboratory, or the same series
+  reconstructed to a matched depth at every age. Neither exists. Do not
+  substitute more solver budget for either.
 - **Priority: checked, and it bit.** Zhao & Zhou 2017 [16] ran near-minimal
   feedback arc sets on real directed networks including the 297-node worm,
   compared them against direction-randomised ensembles, and reported exactly

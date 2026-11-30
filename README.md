@@ -212,13 +212,34 @@ the lower figure is the central brain's recurrence, not a weaker search.
 One claim does not survive: glutamate's backward bias is 1.40x in FlyWire and
 0.95x in hemibrain.
 
-Measuring both *C. elegans* sexes later added the one counterexample in the
-set: the male is provably **more** irreducibly recurrent than its own degree
-sequence requires (ratio 1.25, certified floor above every null's exhibited
-ceiling), where all four systems above are less. The same comparison shows
-the hermaphrodite rescored between 1986 and 2019 moves from 4.79% to 9.83%
-on the cells both reconstructions share — a reconstruction effect as large as
-the differences between systems. See [WORM_SEXES.md](WORM_SEXES.md).
+Measuring both *C. elegans* sexes later added the first counterexample: the
+male is provably **more** irreducibly recurrent than its own degree sequence
+requires (ratio 1.25, certified floor above every null's exhibited ceiling),
+where all four systems above are less. The same comparison shows the
+hermaphrodite rescored between 1986 and 2019 moves from 4.79% to 9.83% on the
+cells both reconstructions share — a reconstruction effect as large as the
+differences between systems. See [WORM_SEXES.md](WORM_SEXES.md).
+
+Measuring the eight *C. elegans* brains of Witvliet et al. (2021) then put a
+floor under all of it. Two of those animals are isogenic adults of the same
+age: they differ by **0.116 in the real/null ratio**, with one above its null
+and the other below, which is the first error bar this measurement has had.
+Five of the eight are themselves proved above their nulls, the newborn at
+1.68. And raising the synapse threshold on one adult moves its ratio from
+0.96 to 1.97 — an adult brain thinned to a newborn's density sits further
+above its null than the newborn does, so the apparent developmental trend is
+withdrawn, and the ratio is a property of a connectome as reconstructed and
+thresholded rather than of a nervous system. See
+[DEVELOPMENT.md](DEVELOPMENT.md).
+
+Run on the three whole-animal worm connectomes, that same threshold sweep
+raises every ratio and changes what two of them say: at ≥5 synapses the
+hermaphrodite we certify as *below* its null is no longer below it, and
+Cook's is provably above. What survives is the matched difference — male
+minus hermaphrodite is +0.38, +0.53 and +0.73 at ≥2, ≥3 and ≥5, same sign
+throughout and growing. Absolute ratios travel badly between graphs;
+differences between graphs built and cut alike travel well. See
+[threshold/README.md](threshold/README.md).
 
 See [HEMIBRAIN.md](HEMIBRAIN.md); `mfas_code/build_hemibrain.py`,
 `mfas_code/hemibrain_bio.py` and `mfas_code/crosscheck.py` reproduce it.

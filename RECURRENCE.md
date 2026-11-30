@@ -1,4 +1,4 @@
-# Irreducible recurrence across four nervous systems
+# Irreducible recurrence across nervous systems
 
 *Working synthesis, 27 November 2026.*
 
@@ -103,16 +103,28 @@ Recurrent processing, global workspace and integrated information theories
 disagree about almost everything except that feedforward sweeps are not
 enough. None of them has had a way to ask how much of a given nervous
 system's wiring is irreducibly recurrent, with a certificate, at whole-brain
-scale. This is that measurement, and it is now six points long.
+scale. This is that measurement, and it now runs to fifteen graphs.
 
 Two of those six arrived later and are written up separately, in
 `WORM_SEXES.md`: the *C. elegans* hermaphrodite and male as reconstructed by
 Cook et al. in 2019. They carry the result that most complicates the picture
-above — **the male is the one nervous system measured here that is provably
-*more* irreducibly recurrent than its own degree sequence requires**, where
-all four in the table are less. The same document shows that rescoring the
-hermaphrodite moves the measure by more than a factor of two, which is the
-sharpest limit yet on how much weight any single figure here will bear.
+above — **the male is provably *more* irreducibly recurrent than its own
+degree sequence requires**, where all four in the table are less. The same
+document shows that rescoring the hermaphrodite moves the measure by more
+than a factor of two.
+
+Nine more graphs followed on 30 November, in `DEVELOPMENT.md`: the eight
+*C. elegans* brains of Witvliet et al. (2021) and White's adult head of the
+same volume. They are head reconstructions rather than whole animals, so
+their percentages do not belong in the table above — but they supply what
+that table has never had, **an error bar**. Two of the eight are isogenic
+adults of the same age and differ by 0.96 points, and by 0.116 in the ratio
+to their nulls, with one above its null and the other below. Five of the
+eight are themselves proved above their nulls, so the male is no longer
+alone. And raising the synapse threshold on one adult walks its ratio from
+0.96 to 1.97, which is the sharpest limit yet on how much weight any single
+figure here will bear: **the ratio is a property of a connectome as
+reconstructed and thresholded, not of a nervous system.**
 
 The honest claim is structural: this is a property of wiring. Consciousness
 is the motivation for caring about the quantity, never a finding here — a

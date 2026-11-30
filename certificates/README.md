@@ -28,7 +28,16 @@ real cycles and zero connections used beyond their weight.
 | `cook_male_shared_cycles.txt` | `mfas_data/sc_male.csv` | 103 | 386 | 4,733 (8.16%) |
 | `white_shared_cycles.txt` | `mfas_data/rc_white.csv` | 87 | 237 | 4,951 (4.79%) |
 
-The last four are from `WORM_SEXES.md`. The two `shared` ones are restricted
+Nineteen more live under `development/`, beside the orderings they bracket:
+nine in `development/certificates/`, one per graph of the *C. elegans*
+developmental series in `DEVELOPMENT.md`, and ten in `development/control/`
+for the thinned graphs of its matched-density control. They are the smallest
+in the project — 18 cycles for the sparsest control graph, 24 for the newborn
+brain, 149 for the largest adult — and all but one meet their ordering
+exactly, so for those the quantity is known rather than bracketed.
+
+The last four in the table above are from `WORM_SEXES.md`. The two `shared`
+ones are restricted
 graphs -- the *C. elegans* male and the White 1986 hermaphrodite cut down to
 cells their comparison partner also has -- so their percentages are of the
 restricted total and are comparable only with each other's counterpart, never

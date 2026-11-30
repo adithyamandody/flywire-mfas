@@ -67,7 +67,7 @@ out-degree, the weight multiset and out-strength) give **85.12% forward on
 average, so 14.88% backward**. The real network is therefore **2.02x more
 recurrent than its own degree sequence requires**.
 
-That is the opposite sign from every other system measured:
+That was the opposite sign from every other system measured at the time:
 
 | system | real/null recurrence |
 |---|---:|
@@ -76,6 +76,12 @@ That is the opposite sign from every other system measured:
 | fly whole brain (FlyWire) | 0.79 |
 | fly central brain (hemibrain) | 0.90 |
 | **macaque cortex (areas)** | **2.02** |
+
+**It is no longer alone.** Measurements on 30 November 2026 put the
+*C. elegans* male at 1.25 (`WORM_SEXES.md`) and five developing *C. elegans*
+brains between 1.16 and 1.68 (`DEVELOPMENT.md`), all cell-level graphs and
+all proved. Macaque remains the highest and the only one that is not at cell
+level, which is exactly the objection this document goes on to make about it.
 
 A sign flip exactly at the primate is the kind of result that should be
 distrusted before it is believed. The obvious confound is that macaque is the

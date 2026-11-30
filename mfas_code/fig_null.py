@@ -26,7 +26,7 @@ x=lambda v: L+(R-L)*v/XMAX
 s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
    f'<rect width="{W}" height="{H}" fill="white"/>']
 s.append(f'<text x="24" y="30" {F} font-size="15" font-weight="bold" fill="{INK}">'
-         'Most nervous systems are less recurrent than their own degree sequence allows &#8212; one is not</text>')
+         'Five of six whole nervous systems are less recurrent than their own degree sequence allows</text>')
 s.append(f'<text x="24" y="50" {F} font-size="11.5" fill="{GREY}">'
          'Share of synaptic weight that must point backward, real brain against '
          'degree-matched random graphs at equal solver effort.</text>')

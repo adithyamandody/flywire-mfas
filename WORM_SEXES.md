@@ -112,11 +112,45 @@ cycles and zero over-used connections.
 Cook's hermaphrodite is **not** proved in either direction — 0.87 whole,
 0.93 on the 273 shared cells, 1.01 on the 210 — and sits near its null.
 
-So the one durable claim is this: **the *C. elegans* male is the first
-nervous system measured here that is provably more irreducibly recurrent than
-its own degree sequence requires, and it holds whether or not male-specific
-circuitry is included.** Every other system, including the hermaphrodite of
-the same species in the same reconstruction, is at or below its null.
+So the one durable claim is this: **the *C. elegans* male is provably more
+irreducibly recurrent than its own degree sequence requires, and it holds
+whether or not male-specific circuitry is included.** Every other whole
+animal measured here, the hermaphrodite of the same species in the same
+reconstruction included, is at or below its null.
+
+> **Later the same day, this stopped being unique.** `DEVELOPMENT.md`
+> measures the eight brains of Witvliet et al. (2021) and finds **five of
+> them proved above their nulls**, the newborn at 1.68 — further above than
+> the male. When this document was written the male was the only system in
+> the project on that side of its null; it is now one of six, and the
+> sentence above has been narrowed to say only what it still shows. The
+> male's own numbers are unchanged.
+
+## The one thing here that survives re-thresholding
+
+Added 30 November, after `DEVELOPMENT.md` found that the real/null ratio
+climbs steeply with the synapse threshold. Re-measuring all three
+whole-animal graphs at ≥3 and ≥5 with the nulls rebuilt each time
+(`threshold/README.md`):
+
+| real/null | ≥2 | ≥3 | ≥5 |
+|---|---:|---:|---:|
+| White 1986 hermaphrodite | 0.625 | 0.712 | 1.111 |
+| Cook 2019 hermaphrodite | 0.872 | 0.921 | **1.431** |
+| Cook 2019 male | **1.252** | **1.446** | **2.159** |
+| **male − hermaphrodite** | **+0.380** | **+0.525** | **+0.728** |
+
+Every absolute ratio moves by half a point or more, and the White
+hermaphrodite stops being below its null at all. **The sex difference keeps
+its sign at every threshold and grows.** That is what a matched comparison
+buys: whatever thresholding does to a connectome's ratio it does to both
+sexes at once, because both were scored by one laboratory and cut at the same
+place.
+
+So the result of this document is the *difference*, not either ratio. "The
+male is at 1.25" is a statement about the Cook male connectome at ≥2
+synapses. "The male sits above the hermaphrodite against their own degree
+sequences" is a statement that survived every test applied to it.
 
 ## The caveat that limits all of it
 

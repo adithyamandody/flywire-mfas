@@ -1,0 +1,20 @@
+series	label	age	dens	real	null_mean	proved
+witvliet	Witvliet 1 (~0 h)	0	2.17	6.517	3.886	yes
+witvliet	Witvliet 2 (~5 h)	5	2.68	6.324	4.897	yes
+witvliet	Witvliet 3 (~8 h)	8	2.87	6.786	5.071	yes
+witvliet	Witvliet 4 (~16 h)	16	3.27	8.159	5.778	yes
+witvliet	Witvliet 5 (~23 h)	23	3.96	7.177	6.178	yes
+witvliet	Witvliet 6 (~27 h)	27	4.18	6.439	6.171	no
+witvliet	Witvliet 7 (~50 h)	50	5.68	7.611	7.906	no
+witvliet	Witvliet 8 (~50 h)	50	5.82	8.570	7.948	no
+white	White 1986 adult	50	4.33	3.788	4.932	no
+thin7	adult 7 at >=3	50	3.98	6.535	5.728	yes
+thin7	adult 7 at >=4	50	3.24	6.060	4.043	yes
+thin7	adult 7 at >=5	50	2.62	6.086	4.186	yes
+thin7	adult 7 at >=6	50	2.14	5.734	2.912	yes
+thin7	adult 7 at >=7	50	1.84	4.976	2.612	yes
+thin8	adult 8 at >=3	50	4.10	7.656	5.853	yes
+thin8	adult 8 at >=4	50	3.26	7.282	4.834	yes
+thin8	adult 8 at >=5	50	2.78	7.234	4.130	yes
+thin8	adult 8 at >=6	50	2.42	7.063	4.157	yes
+thin8	adult 8 at >=7	50	2.10	6.950	3.305	yes

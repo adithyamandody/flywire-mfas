@@ -127,6 +127,21 @@ Raw counts (backward weight; total weight 6,875 / 300,177 / 12,542,949 /
    near-identical. That run also re-measured the White hermaphrodite through
    the same pipeline and returned 0.63 against the 0.64 here, so the two sets
    of numbers are comparable.
+
+   **And then it stopped being rare.** Later the same day the eight
+   developmental reconstructions of Witvliet et al. (2021) were measured
+   (`DEVELOPMENT.md`): **five are proved above their nulls**, from 1.16 to
+   **1.677** in the newborn, which is the most extreme value in the project.
+   The ratio falls toward 1 as the animal matures. Six of the fifteen graphs
+   now measured are above their nulls, so "real brains are less recurrent
+   than chance" is a statement about mature, densely reconstructed nervous
+   systems and not about nervous systems.
+
+   **There is now a noise floor under all of it.** Two of the Witvliet
+   animals are isogenic adults of the same age from the same study. They
+   differ by 0.96 points of recurrence and **0.116 in this ratio** — and one
+   sits above its null while the other sits below. No ratio difference
+   smaller than about 0.12 in this document means anything.
 3. **The residual does not follow size.** Ratios in size order: 0.64, 0.67,
    0.90, 0.79. Not monotone. In density order (worm, larva, FlyWire,
    hemibrain) they are monotone: 0.64, 0.67, 0.79, 0.90 — the denser the

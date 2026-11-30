@@ -42,6 +42,39 @@ datasets do not respond alike, so holding the threshold "fixed" at a nominal
 synapse count does not make them comparable — it fixes a number, not a
 meaning. The larva at ≥3 is already below its own certified ≥2 floor.
 
+**Addendum, 30 November 2026: this is worse for the real/null ratio than for
+the raw values, and the paper claimed the reverse.** Rebuilding the nulls at
+each threshold rather than re-scoring an existing ordering, one *C. elegans*
+brain's ratio runs 0.963 → 1.969 between ≥2 and ≥6 synapses and another runs
+1.078 → 2.103 between ≥2 and ≥7, while their raw values only drift down two
+or three points (`DEVELOPMENT.md`). A real graph keeps six to eight times its
+nulls' reciprocated weight at every density, so thinning never costs it its
+short cycles, while a thinned random graph runs out of cycles altogether: the
+ratio is a slow decline divided by a collapse. §4 of `RECURRENCE_PAPER.md`
+had argued the ratio was the more robust of the two because the null is
+rebuilt from whatever graph the threshold produces. That is withdrawn.
+
+**And it reaches this project's own headline rows.** The same sweep on the
+three whole-animal *C. elegans* connectomes (`threshold/README.md`) raises
+every ratio and changes what two of them say:
+
+| real/null | ≥2 | ≥3 | ≥5 |
+|---|---|---|---|
+| White 1986 herm | 0.625 proved below | 0.712 proved below | 1.111 |
+| Cook 2019 herm | 0.872 | 0.921 | **1.431 proved above** |
+| Cook 2019 male | 1.252 proved above | 1.446 proved above | 2.159 proved above |
+
+The White hermaphrodite is the system `RECURRENCE_PAPER.md` certifies as
+below its null, and at ≥5 synapses it is not. So no absolute real/null ratio
+in this repository should be read as a property of an animal; each is a
+property of a connectome at a stated threshold.
+
+**What survives is the matched difference.** Male minus hermaphrodite, one
+study and one cut, is +0.380, +0.525 and +0.728 at ≥2, ≥3 and ≥5 — same sign
+throughout and growing. That is the distinction this audit should have been
+drawing all along: absolute ratios travel badly between graphs, differences
+between graphs built and cut alike travel well.
+
 ### 3. Half the worm's weight cannot be in a cycle at all
 
 Weight outside any non-trivial strongly connected component can never be
