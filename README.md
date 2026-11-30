@@ -235,11 +235,12 @@ what is left.
 | + all 3-cycles | 4,600,109 | 37,312,032 | 89.024% |
 | + longer cycles (best run) | 4,697,043 | 37,215,098 | 88.793% |
 | verified packing, time-truncated run | 4,089,720 | 37,822,421 | 90.242% |
-| **verified packing, complete run** (1,513,396 cycles) | **5,291,688** | **36,620,453** | **87.374%** |
+| verified packing, complete run (1,513,396 cycles) | 5,291,688 | 36,620,453 | 87.374% |
+| **best packing held** (1,596,274 cycles) | **5,457,412** | **36,454,729** | **86.979%** |
 
 `check_bound.py` re-reads the graph and the dumped packing and checks every
 line is a real directed cycle and that no connection is over-used — so the
-87.374% row is proved from the graph file alone, not from trusting `bound3.c`.
+86.979% row is proved from the graph file alone, not from trusting `bound3.c`.
 The 90.242% row came from a run whose 3-cycle sweep hit its time limit after
 108,374 of 136,648 nodes; the complete run is 2.87 points better.
 The 88.793% run was faster because it did not dump its cycles; re-running it

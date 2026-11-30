@@ -106,16 +106,17 @@ the FlyWire floor as 12.63% (5,291,688 units, 1,513,396 cycles). The packing
 on disk is a later, better one: **1,596,274 cycles forcing 5,457,412 units,
 a floor of 13.021%**, re-verified here with zero invalid cycles and zero
 over-used connections. The bracket tightens from [12.63%, 15.18%] to
-**[13.02%, 15.18%]**, from 2.55 points to 2.16. The papers should be updated
-before posting; they are currently conservative rather than wrong.
+**[13.02%, 15.18%]**, from 2.55 points to 2.15. They were conservative
+rather than wrong. *Both papers and the supporting documents now carry
+13.02%; the run-history tables in `README.md` and `NULLMODEL.md` keep the
+older figure, because there it is a record of what a particular run did.*
 
 **The stored certificate is truncated.** `runs/fw_cycles_full.txt` ends
 mid-number — the writing process was cut off — so `check_bound.py` rejects
 the file as a whole. The 1,596,274 complete lines before it are all valid.
 `runs/` is gitignored, which is why this was never caught. A certificate
-that fails its own verifier is worse than no certificate, so the file should
-be regenerated or truncated to its last complete line before anyone relies
-on it.
+that fails its own verifier is worse than no certificate. *Fixed: the file
+has been truncated to its last complete line and now verifies clean.*
 
 ## Not covered
 

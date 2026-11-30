@@ -13,7 +13,7 @@
 >   agreement between the two columns reproduces the error rather than
 >   testing it.
 > - The FlyWire floor quoted anywhere as 9.76% is superseded by a verified
->   12.63%.
+>   13.02%.
 
 [BIOLOGY.md](BIOLOGY.md) reports what our FlyWire ordering says about the fly
 brain. Every one of those claims comes from a single ordering of a single
@@ -218,7 +218,7 @@ that no connection is over-used, and arrives at the same figure.
 
 | | our ordering | proved ceiling | gap |
 |---|---|---|---|
-| FlyWire | 84.824% | 87.374% | 2.55 points |
+| FlyWire | 84.824% | 86.979% | 2.15 points |
 | hemibrain | **79.132%** | **81.043%** | **1.91 points** |
 
 So hemibrain's lower feedforward share is not our search falling short. Its

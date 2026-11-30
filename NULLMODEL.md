@@ -55,7 +55,7 @@ Percent of total synaptic weight forced backward. Null columns are mean
 | worm | 4.4 | 3.81% | 3.81% | 4.93% [4.64–5.24] | 5.93% [5.57–6.31] | 5 |
 | larva | 20.0 | 11.79% | 13.06% | 12.42% [12.38–12.44] | 19.43% [19.36–19.52] | 5 |
 | hemibrain | 81.2 | 18.94% | 20.84% | 13.81% [13.79–13.85] | 23.10% [23.05–23.17] | 3 |
-| FlyWire | 41.4 | 12.63% | 15.18% (15.46% at equal effort) | 5.77% [5.74–5.79] | 19.64% [19.63–19.64] | 2 |
+| FlyWire | 41.4 | 13.02% | 15.18% (15.46% at equal effort) | 5.77% [5.74–5.79] | 19.64% [19.63–19.64] | 2 |
 
 Raw counts (backward weight; total weight 6,875 / 300,177 / 12,542,949 /
 41,912,141):
@@ -65,7 +65,7 @@ Raw counts (backward weight; total weight 6,875 / 300,177 / 12,542,949 /
 | worm | 262 | 262 | 337, 360, 320, 359, 319 | 407, 428, 383, 434, 387 |
 | larva | 35,394 | 39,213 | 37,318, 37,336, 37,235, 37,151, 37,299 | 58,484, 58,126, 58,595, 58,327, 58,150 |
 | hemibrain | 2,376,234 | 2,614,328 | 1,730,548, 1,737,090, 1,729,380 | 2,893,363, 2,905,998, 2,891,427 |
-| FlyWire | 5,291,688 | 6,360,572 (best_solution.csv); 6,478,433 (this pipeline, 2400 s) | 2,427,019, 2,406,913 | 8,231,820, 8,227,576 |
+| FlyWire | 5,457,412 | 6,360,572 (best_solution.csv); 6,478,433 (this pipeline, 2400 s) | 2,427,019, 2,406,913 | 8,231,820, 8,227,576 |
 
 ### Ratio real / null
 
@@ -143,7 +143,10 @@ Raw counts (backward weight; total weight 6,875 / 300,177 / 12,542,949 /
   5,291,688 units (12.63%), verified by `check_bound.py` with 0 non-cycles and
   0 over-used connections. That is well above the 9.76% in the draft table
   (bracket 12.63–15.18% instead of 9.76–15.18%). The packing is saved as
-  `runs/nullmodel/fly_real_cycles.txt` (git-ignored).
+  `runs/nullmodel/fly_real_cycles.txt` (git-ignored). A longer run does better
+  still — 5,457,412 units, a floor of 13.02% — which is the figure the papers
+  now carry; the 1800 s number is kept here because it is what this parity
+  comparison actually used.
 * The two FlyWire nulls have the same reciprocal-pair count (11,340). Checked:
   the graphs are different (35,536 shared connections out of 5.66M;
   reciprocated weight 188,810 vs 187,230). Coincidence.

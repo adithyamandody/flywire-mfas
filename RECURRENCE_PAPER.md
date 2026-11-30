@@ -95,7 +95,7 @@ is not innocent.
 | *C. elegans*, whole [5] | 297 | 4.4 | **3.81%** | **3.81%** |
 | *D.* larva, whole brain [4] | 2,923 | 20.0 | 11.79% | 13.06% |
 | *D.* adult, central brain [3] | 21,737 | 81.2 | 18.94% | 20.84% |
-| *D.* adult, whole brain [1] | 136,648 | 41.4 | 12.63% | 15.18% |
+| *D.* adult, whole brain [1] | 136,648 | 41.4 | 13.02% | 15.18% |
 
 In *C. elegans* the packing forces exactly 262 units backward and an ordering
 achieves exactly 262. The bounds meet: irreducible recurrence in the worm's
@@ -285,14 +285,26 @@ and budgets so the ceilings are comparable.
 
 **Verification.** Every ordering re-scored by an independent implementation
 that re-reads graph and ordering from disk and shares no code with the
-solver; every packing re-verified cycle by cycle. The *C. elegans*, larval
-and FlyWire packings are in `certificates/`.
+solver; every packing re-verified cycle by cycle. The *C. elegans* and larval
+packings are in `certificates/`; the FlyWire packing runs to 1.6 million
+cycles and is regenerated rather than stored.
 
 **A correction to [14].** The FlyWire floor reported there as 9.76% came from
 a packing whose 3-cycle sweep hit its time limit after 108,374 of 136,648
-nodes. A complete run packs 5,291,688 units, verified at 1,513,396 cycles
-with no over-used connection: the floor is 12.63% and the bracket is
-[12.63%, 15.18%].
+nodes. Complete runs do substantially better. The best packing we hold forces
+5,457,412 units, verified at 1,596,274 cycles with no over-used connection:
+the floor is 13.02% and the bracket is [13.02%, 15.18%]. An earlier complete
+run reached 5,291,688 (12.63%); where that figure still appears in this
+repository's run-history tables, it is a record of that particular run.
+
+**Robustness of the floor.** Because any subset of a valid packing is itself a
+valid packing, the floor can be recomputed exactly for a damaged graph by
+dropping the cycles that use a deleted connection. Deleting 10% of
+connections at random costs 2.17 points of the FlyWire floor; deleting every
+connection below 11 synapses — 84% of them — still leaves 6.25% forced
+backward. The worm's floor, resting on 97 cycles rather than 1.6 million,
+reaches zero under the same treatment. The species ordering in the table
+above is preserved under every error model tested. See `ROBUSTNESS.md`.
 
 ## 7. AI use declaration
 

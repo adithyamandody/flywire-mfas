@@ -14,7 +14,7 @@ weighted minimum feedback arc set problem. We compute a high-quality solution
 for the FlyWire whole-brain connectome of adult *Drosophila* (136,648 neurons, 41,912,141
 synapses), reaching 35,551,576 forward weight (84.824%), above the best
 figures we are aware of in print, and we prove by cycle packing that no
-ordering can exceed 87.374%, so the remaining gap is at most 2.6 points. The
+ordering can exceed 86.979%, so the remaining gap is at most 2.2 points. The
 resulting order, built with no biological input whatsoever, places sensory
 neurons at the 7.9% mark and motor neurons at 99.8%, and lays the visual
 pathway out in its correct anatomical sequence — though we show that most of
@@ -102,9 +102,9 @@ then longer cycles found by bounded search — yields:
 | connections | 5,657,719 | 1,764,123 |
 | total synaptic weight | 41,912,141 | 12,542,949 |
 | our forward weight | 35,551,576 (**84.824%**) | 9,925,483 (**79.132%**) |
-| weight forced backward in any ordering | 5,291,688 | 2,377,741 |
-| upper bound | 36,620,453 (**87.374%**) | 10,165,208 (**81.043%**) |
-| remaining gap | **2.55 points** | **1.91 points** |
+| weight forced backward in any ordering | 5,457,412 | 2,377,741 |
+| upper bound | 36,454,729 (**86.979%**) | 10,165,208 (**81.043%**) |
+| remaining gap | **2.15 points** | **1.91 points** |
 
 Each packing is re-checked by a separate program that re-reads the graph,
 confirms every packed cycle is a genuine directed cycle, and confirms that no
@@ -388,7 +388,7 @@ prior, and that what it recovers is reproducible across animals.
 The most interesting structure is in what refuses to be ordered. Backward
 weight under an optimal ordering is a lower bound on recurrence: it is the
 part of the wiring that no hierarchy can explain away. In FlyWire at least
-12.63% of all synaptic weight must point backward in any ordering whatsoever
+13.02% of all synaptic weight must point backward in any ordering whatsoever
 (§2.1), and the ordering concentrates the realised backward weight on
 pathways and cells that neuroscience already calls feedback. The method
 therefore behaves like a detector for recurrence, with a certificate

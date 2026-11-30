@@ -33,7 +33,7 @@ per-instance tuning.
 **The bound is the interesting number.** Against a known optimum it is
 within 0.16% on average — tight enough to be useful as a stopping rule.
 That contrasts sharply with FlyWire, where the gap between our ordering and
-our bound is 2.55 points, around 3%. The bound is not uniformly loose: it is
+our bound is 2.15 points, around 2.5%. The bound is not uniformly loose: it is
 tight on these dense n≈50 matrices and loose on a sparse 136,648-node graph.
 Whatever is costing us on FlyWire is a property of that graph's structure,
 not of the method in general.
