@@ -512,8 +512,8 @@ worms were swept at it moves −0.053, inside the 0.116 floor of §3.4 and best
 read as flat, and it turns upward only below about 3 connections per cell,
 rising +0.224 from its minimum.
 
-**Across connectomes at one density, the ratio is unordered.** Five of the
-fourteen graphs fall between 2.38 and 3.06 connections per cell. Their ratios
+**Across connectomes at one density, the ratio is unordered** (Figure 3).
+Five of the fourteen graphs fall between 2.38 and 3.06 connections per cell. Their ratios
 run 0.712, 0.727, 0.846, 1.431 and 2.159 — a threefold spread at a single
 density, twelve times the individual-variation floor. Three pairs match
 within 5%:

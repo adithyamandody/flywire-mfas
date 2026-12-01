@@ -151,7 +151,10 @@ same connections per cell. Three pairs in this sweep match within 5%:
 | White herm ≥2 | 4.44 | 0.625 | Cook male ≥3 | 4.34 | 1.446 | **+0.821** |
 
 One pair agrees to within a tenth of the noise floor. The other two differ
-by five and seven times it. Taking the whole band between 2.3 and 3.1
+by five and seven times it. All fourteen graphs are plotted in
+`figures/fig7_density.svg`, drawn from `figures/density.tsv` by
+`mfas_code/fig_density.py`; every line in it rises to the left, and no two
+lines coincide. Taking the whole band between 2.3 and 3.1
 connections per cell, five graphs sit in it and their ratios run **0.712 to
 2.159 — a threefold spread at one density**, twelve times the floor set by
 two genetically identical worms.
