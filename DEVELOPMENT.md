@@ -258,16 +258,26 @@ point and crosses 1 immediately. The reason is visible in the reciprocity:
 | adult 7 real / its nulls | 6.0× | 7.8× | 7.7× | 6.7× |
 | adult 8 real / its nulls | 6.9× | 7.4× | 6.9× | 7.6× |
 
-A real graph keeps six to eight times its nulls' reciprocated weight at every
-density tested, so thinning never costs it its short cycles. A sparse random
+A reciprocated pair is a 2-cycle and survives thinning, where a sparse random
 graph simply runs out of cycles: adult 7's null ceiling falls from 7.906% to
 2.612% while the real graph only falls from 7.611% to 4.976%. The ratio is
 the quotient of a slow decline and a collapse.
 
+**The excess above is not the mechanism, though, and this paragraph said it
+was until 1 December 2026.** Extending the sweep to the *Drosophila* larva
+(`threshold/README.md`) found the graph with the largest excess in the
+project — 12.5 to 15.1 times its nulls, against the six to eight here — and
+the smallest movement, +0.17 against the +0.49 to +0.91 of the whole-animal
+worms. What tracks the movement is the share of the certified floor that
+reciprocal pairs supply unaided: 80–94% in *C. elegans*, 55–76% in the larva.
+A floor that is already almost all 2-cycles has nothing left to lose.
+
 **So the ratio is a property of a graph as reconstructed and thresholded, not
-of a nervous system.** Two ratios are comparable only when density and
+of a nervous system.** Two ratios are comparable only when threshold and
 reconstruction are held fixed — which is true of the two Cook sexes, and of
-almost nothing else in this repository.
+almost nothing else in this repository. Matching density alone does not do
+it: the same sweep puts five graphs inside one narrow density band with
+ratios from 0.712 to 2.159.
 
 That was worth testing on the whole-animal graphs this project actually
 publishes, and it is in `threshold/README.md`. It holds there and it bites

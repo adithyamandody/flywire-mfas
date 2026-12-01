@@ -87,7 +87,7 @@ Raw counts (backward weight; total weight 6,875 / 300,177 / 12,542,949 /
   then has to use long cycles that spend several connections per unit of
   bound, and floor and ceiling end up 7–14 points apart (against 0–2.6 for the
   real graphs). The larva floor is converged, not time-limited (the search finishes
-  in 2 s; informal probes with more passes or greater depth did not move it
+  in 2 s; informal probes at greater depth did not move it
   materially). The hemibrain and FlyWire
   null floors hit their time limits and are certainly loose.
 * So for the three larger systems the comparison rests on ceilings: the same
@@ -148,6 +148,19 @@ Raw counts (backward weight; total weight 6,875 / 300,177 / 12,542,949 /
    graph, the closer the brain sits to its null. Four points, one of them a
    truncated subvolume (hemibrain), and a solver whose slack may itself grow
    with density: this is a hint, not a finding.
+
+   **The hint was tested on 1 December 2026 and it failed.** Raising the
+   synapse threshold thins a graph, so four connectomes were swept onto a
+   common density and compared there (`threshold/README.md`). Five graphs
+   land between 2.38 and 3.06 connections per cell and their ratios run
+   0.712, 0.727, 0.846, 1.431 and 2.159 — a threefold spread at one density,
+   twelve times the 0.116 noise floor. Worse for the reading above, the two
+   density trends have **opposite sign**: across systems the denser one sits
+   closer to its null, while thinning any one of these four graphs *raises*
+   its ratio, by +0.17 to +0.91. One mechanism cannot do both. The density
+   ordering of the four rows here is a coincidence of four points, and the
+   cross-system comparison is confounded with reconstruction rather than
+   with density.
 4. **Verdict on the draft claim.** "Irreducible recurrence rises with
    nervous-system size" is not supported once density is controlled. The rise
    is what density predicts, the one non-monotone point is what density

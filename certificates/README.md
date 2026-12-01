@@ -36,6 +36,20 @@ in the project — 18 cycles for the sparsest control graph, 24 for the newborn
 brain, 149 for the largest adult — and all but one meet their ordering
 exactly, so for those the quantity is known rather than bracketed.
 
+Ten more live under `threshold/`, one per graph of the synapse-threshold
+sweep in `threshold/README.md`: six for the three whole-animal *C. elegans*
+connectomes at ≥3 and ≥5, four for the *Drosophila* larva at ≥3, ≥5, ≥10 and
+≥12. Four of the six worm packings meet their ordering exactly. The graphs
+they pack are not stored — each is rebuilt in one command with
+`mfas_code/thin.py`, and the recipe is in that file. All ten were re-verified
+against freshly thinned graphs.
+
+The larva's ≥12 packing is worth opening. It is 186 cycles, of which **101
+are 2-cycles** — one for every reciprocated pair in that graph — against 282
+to 333 cycles in its five nulls' packings, only 3 to 12 of them 2-cycles.
+That a real graph's floor is mostly reciprocity and a rewired one's is not is
+the whole of the threshold effect, and it is legible in the files.
+
 The last four in the table above are from `WORM_SEXES.md`. The two `shared`
 ones are restricted
 graphs -- the *C. elegans* male and the White 1986 hermaphrodite cut down to
@@ -93,8 +107,8 @@ CYCLEFILE=cycles.txt ./mfas_code/bound3c mfas_data/graph.csv 600 6
 CYCLEFILE=cycles.txt ./mfas_code/bound3c mfas_data/hemibrain_graph.csv 1800 6
 ```
 
-The stored hemibrain packing is the second command. Three 1800 s runs with
-different depth and pass settings gave 2,377,698, 2,377,859 and 2,373,094 —
+The stored hemibrain packing is the second command. Three 1800 s runs at
+different depths gave 2,377,698, 2,377,859 and 2,373,094 —
 a spread of 0.04 points — so that graph's packing is near what this method
 reaches at this budget, and which run is kept matters little.
 

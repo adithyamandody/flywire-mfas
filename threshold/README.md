@@ -1,9 +1,20 @@
-# The synapse threshold moves the real/null ratio, and twice it moves the sign
+# The synapse threshold moves the real/null ratio — and density sets it within a connectome, not between connectomes
 
-The three whole-animal *C. elegans* connectomes re-measured at ≥3 and ≥5
-synapses as well as the ≥2 used everywhere else, with the degree-preserving
-nulls **rebuilt from each thinned graph** rather than carried over, and the
-same solver and packing budget throughout. Five nulls per graph.
+Four connectomes re-measured across a range of synapse thresholds, with the
+degree-preserving nulls **rebuilt from each thinned graph** rather than
+carried over, and the same solver and packing budget on real and null within
+each row. Five nulls per graph, fourteen real graphs, eighty-four graphs in
+all.
+
+Two separate runs are reported here. The three whole-animal *C. elegans*
+connectomes were swept at ≥2, ≥3 and ≥5 synapses with a 20 s × 3 solve. The
+larva was swept at ≥2, ≥3, ≥5, ≥10 and ≥12 with a 600 s × 2 solve and 120 s
+packings at depths 5, 6 and 8 — the budget `NULLMODEL.md` fixes for that
+graph. Parity holds **within** a row, which is what each ratio needs; the two
+runs' budgets are not matched to each other, and the matched-density section
+below says what that costs.
+
+## The three whole animals
 
 | real/null | ≥2 | ≥3 | ≥5 | move |
 |---|---:|---:|---:|---:|
@@ -43,6 +54,128 @@ decline divided by a collapse.
 | Cook herm, null ceiling | 9.918% | 7.332% | 3.296% |
 | Cook male, null ceiling | 9.849% | 7.511% | 4.053% |
 
+## The larva, swept four times as far
+
+Added 1 December 2026. The *Drosophila* larva starts at 20.01 connections
+per cell, five times the densest worm here, so the three worm thresholds
+barely move it. It was taken to ≥10 and ≥12 to reach the worms' density
+range.
+
+| larva | cells | conns/cell | real floor | real ceiling | null ceiling mean [min–max] | real/null |
+|---|---:|---:|---:|---:|---:|---:|
+| ≥2 | 2,923 | 20.01 | 11.791% | 13.135% | 19.463% [19.39–19.52] | 0.675 |
+| ≥3 | 2,873 | 13.35 | 10.000% | 11.160% | 17.242% [17.14–17.33] | 0.647 |
+| ≥5 | 2,742 | 7.49 | 7.265% | 8.188% | 13.158% [13.05–13.32] | **0.622** |
+| ≥10 | 2,199 | 3.06 | 3.665% | 4.240% | 5.831% [5.65–5.98] | 0.727 |
+| ≥12 | 1,911 | 2.44 | 2.866% | 3.267% | 3.860% [3.52–4.10] | **0.846** |
+
+**The larva moves, but late and a quarter as far.** Over the three
+thresholds the worms were swept at, it falls 0.675 → 0.622, a move of −0.053
+that is well inside the 0.116 noise floor and should be read as flat. It
+turns upward only below about 3 connections per cell, and from its minimum
+to ≥12 it rises +0.224, which is nearly twice that floor. The worms over
+their own sweeps moved +0.486, +0.559 and +0.908.
+
+So the threshold effect is real in the larva too, and the first report of
+this sweep — made before ≥12 was run — called the larva flat on the strength
+of four thresholds that stopped one step short of where it turns. **No larva
+point in this table is proved in either direction.** The ≥12 bracket is
+0.699 … 1.422, straddling 1, against six proved rows among the worms.
+
+The larva also pays more for its sparsity: at ≥12 it keeps 1,911 of 2,923
+cells, 65%, where the worms keep 84–89% at ≥5. Nearly a third of the
+larva's cells are gone from the row that matters most below.
+
+## What carries the real graph's floor
+
+A reciprocated pair is a 2-cycle, and a set of distinct reciprocated pairs is
+a valid cycle packing all by itself — edge-disjoint by construction, forcing
+`min(w_ab, w_ba)` backward per pair. That packing needs no search. Measuring
+it against the certified floor says how much of a connectome's irreducible
+recurrence is nothing but reciprocity:
+
+| share of the certified floor supplied by reciprocal pairs alone | at ≥2 | at its sparsest |
+|---|---:|---:|
+| White 1986 hermaphrodite | 84% | 80% (≥5) |
+| Cook 2019 hermaphrodite | 85% | **94%** (≥5) |
+| Cook 2019 male | 87% | **93%** (≥5) |
+| larva | **55%** | **76%** (≥12) |
+
+The larva's five thresholds run 55%, 55%, 55%, 65%, 76%: flat while the
+worms' range is far above, then climbing once thinning bites.
+
+**This is the quantity that governs how far a connectome's ratio moves, and
+it is a property of the connectome.** In *C. elegans* the floor is already
+almost entirely reciprocity, 80–94%, so thinning takes almost nothing from
+it while the null collapses, and the ratio climbs steeply. The larva holds
+nearly half its floor in longer cycles, which die along with the null's, so
+its ratio barely moves until thinning has pushed its own share up from 55%
+to 76%.
+
+An earlier version of this file, and of §3.4 and §3.5 of the paper, gave the
+mechanism as the *excess* of reciprocated weight over the null — six to eight
+times at every density. That excess is real but it predicts nothing. The
+larva carries the largest excess of any graph here, 12.5 to 15.1 times its
+nulls at every threshold, and moves least. The share of the floor, not the
+ratio to the null, is what tracks the movement.
+
+### Reciprocity alone proves four of these graphs above their nulls
+
+Because the reciprocal-pair packing is a certified lower bound on the real
+graph, and an exhibited ordering of a null is a certified upper bound on it,
+the quotient is a **certified lower bound on the real/null ratio** that uses
+no cycle search and no solver on the real side at all:
+
+| | reciprocal pairs | worst null ceiling | certified ratio ≥ | equal-effort ratio |
+|---|---:|---:|---:|---:|
+| Cook male ≥2 | 10.615% | 10.000% | **1.062** | 1.252 |
+| Cook male ≥3 | 9.546% | 8.520% | **1.120** | 1.446 |
+| Cook male ≥5 | 8.119% | 4.540% | **1.788** | 2.159 |
+| Cook herm ≥5 | 4.416% | 4.060% | **1.088** | 1.431 |
+
+Four graphs are above their nulls on the strength of their reciprocated
+pairs and nothing else. For the Cook male this holds at every threshold
+tested. No other graph here reaches 1 by this route — the larva's best is
+0.528 at ≥12 — and the bound is loose where the floor is not mostly
+reciprocity, so a graph failing it is not thereby below its null.
+
+## At matched density the ratio is not determined by density
+
+Thinning changes density, so a sweep lets two connectomes be compared at the
+same connections per cell. Three pairs in this sweep match within 5%:
+
+| | density | ratio | | density | ratio | difference |
+|---|---:|---:|---|---:|---:|---:|
+| larva ≥10 | 3.06 | 0.727 | White herm ≥3 | 3.05 | 0.712 | **+0.015** |
+| larva ≥12 | 2.44 | 0.846 | Cook herm ≥5 | 2.38 | 1.431 | **+0.585** |
+| White herm ≥2 | 4.44 | 0.625 | Cook male ≥3 | 4.34 | 1.446 | **+0.821** |
+
+One pair agrees to within a tenth of the noise floor. The other two differ
+by five and seven times it. Taking the whole band between 2.3 and 3.1
+connections per cell, five graphs sit in it and their ratios run **0.712 to
+2.159 — a threefold spread at one density**, twelve times the floor set by
+two genetically identical worms.
+
+**And the two density trends have opposite sign.** `NULLMODEL.md` noted that
+the four original systems are monotone in density — worm 0.64, larva 0.67,
+FlyWire 0.79, hemibrain 0.90 at 4.4, 20.0, 41.4 and 81.2 connections per cell
+— the denser the system, the closer to its null. Within a connectome the
+sweep runs the other way: make a graph sparser and its ratio *rises*, in all
+four here. A single density mechanism cannot produce both, so the
+cross-system ordering is not a density artefact.
+
+That is the one thing in this sweep that cuts in the paper's favour, and it
+is worth being plain about how far it goes. It removes density as the
+explanation of §3.3's ordering. It does not install biology in its place,
+because reconstruction is confounded with species in every one of these
+pairs: the same animal rescored thirty-three years apart moves 0.296 at a
+10% density mismatch (White ≥2 at 0.625 against Cook herm ≥3 at 0.921), which
+is half the cross-phylum difference in the middle row. And the two sweeps
+behind these pairs used different solver budgets — a larva ceiling carries up
+to 0.4 points of slack where Cook's hermaphrodite at ≥5 meets its floor
+exactly, which if anything widens the middle row rather than creating it,
+since a better larva ordering would lower its ratio further.
+
 ## What survives
 
 | male − hermaphrodite | ≥2 | ≥3 | ≥5 |
@@ -59,7 +192,7 @@ animal.
 
 ## Files
 
-Orderings and packings for the six new graphs. The ≥2 graphs are the ones
+Orderings and packings for the ten new graphs. The ≥2 graphs are the ones
 already in `certificates/` and at the repository root.
 
 | file | floor | ceiling | |
@@ -70,6 +203,15 @@ already in `certificates/` and at the repository root.
 | `herm_5_ord.csv`, `herm_5_cycles.txt` | 314 / 6,657 (**4.717%**) | 314 | exact, 43 cycles |
 | `male_3_ord.csv`, `male_3_cycles.txt` | 1,041 / 9,711 (10.720%) | 1,055 (10.864%) | 205 cycles |
 | `male_5_ord.csv`, `male_5_cycles.txt` | 678 / 7,747 (**8.752%**) | 678 | exact, 77 cycles |
+| `larva_3_ord.csv`, `larva_3_cycles.txt` | 25,988 / 259,889 (10.000%) | 29,004 (11.160%) | 8,056 cycles |
+| `larva_5_ord.csv`, `larva_5_cycles.txt` | 14,504 / 199,635 (7.265%) | 16,346 (8.188%) | 2,913 cycles |
+| `larva_10_ord.csv`, `larva_10_cycles.txt` | 4,069 / 111,034 (3.665%) | 4,708 (4.240%) | 403 cycles |
+| `larva_12_ord.csv`, `larva_12_cycles.txt` | 2,560 / 89,327 (**2.866%**) | 2,918 (3.267%) | 186 cycles |
+
+The larva's packing at ≥12 is 186 cycles of which **101 are 2-cycles** — one
+for every reciprocated pair in the graph — against 282 to 333 cycles in its
+nulls' packings, only 3 to 12 of them 2-cycles. The mechanism above is
+visible in the certificate files themselves.
 
 Rebuild a graph and check it:
 
@@ -78,6 +220,16 @@ python3 -I mfas_code/thin.py mfas_data/cook_male_w2.csv 5 mfas_data/male_5.csv
 python3 -I mfas_code/score.py mfas_data/male_5.csv threshold/male_5_ord.csv
 python3 -I mfas_code/check_bound.py mfas_data/male_5.csv threshold/male_5_cycles.txt
 ```
+
+```
+python3 -I mfas_code/thin.py mfas_data/larva_graph.csv 12 larva_12.csv
+python3 -I mfas_code/score.py larva_12.csv threshold/larva_12_ord.csv
+python3 -I mfas_code/check_bound.py larva_12.csv threshold/larva_12_cycles.txt
+python3 -I mfas_code/rewire.py larva_12.csv null1.csv --seed 1
+```
+
+All ten packings were re-verified against freshly thinned graphs with zero
+invalid cycles and zero over-used connections.
 
 **These percentages are of a thinned total.** Raising the threshold changes
 the denominator and the density together, so a row is comparable with the

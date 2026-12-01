@@ -47,10 +47,12 @@ the raw values, and the paper claimed the reverse.** Rebuilding the nulls at
 each threshold rather than re-scoring an existing ordering, one *C. elegans*
 brain's ratio runs 0.963 → 1.969 between ≥2 and ≥6 synapses and another runs
 1.078 → 2.103 between ≥2 and ≥7, while their raw values only drift down two
-or three points (`DEVELOPMENT.md`). A real graph keeps six to eight times its
-nulls' reciprocated weight at every density, so thinning never costs it its
-short cycles, while a thinned random graph runs out of cycles altogether: the
-ratio is a slow decline divided by a collapse. §4 of `RECURRENCE_PAPER.md`
+or three points (`DEVELOPMENT.md`). A reciprocated pair is a 2-cycle and
+survives thinning, while a thinned random graph runs out of cycles
+altogether: the ratio is a slow decline divided by a collapse. (The *size* of
+a real graph's excess reciprocity over its null, six to eight times, is what
+this paragraph originally gave as the reason. It predicts nothing; see the
+1 December addendum below.) §4 of `RECURRENCE_PAPER.md`
 had argued the ratio was the more robust of the two because the null is
 rebuilt from whatever graph the threshold produces. That is withdrawn.
 
@@ -68,6 +70,36 @@ The White hermaphrodite is the system `RECURRENCE_PAPER.md` certifies as
 below its null, and at ≥5 synapses it is not. So no absolute real/null ratio
 in this repository should be read as a property of an animal; each is a
 property of a connectome at a stated threshold.
+
+**Addendum, 1 December 2026: the same sweep, pushed further, answers a
+question this file has been asking and corrects the mechanism above.**
+The *Drosophila* larva was swept to ≥12 synapses, four times as far as the
+worms needed, because it starts at 20.01 connections per cell. Two results.
+
+First, the mechanism. The larva carries the largest excess of reciprocated
+weight over its nulls of any graph in this project — 12.5 to 15.1 times at
+every threshold, against the six to eight of the developmental control —
+and its ratio moves the
+*least*, +0.17 against +0.49 to +0.91. The excess predicts nothing. What
+tracks the movement is the share of a connectome's certified floor that
+reciprocal pairs supply unaided: 80–94% in the three worms, 55–76% in the
+larva. A floor that is already almost all 2-cycles loses nothing to thinning
+while the null collapses. That quantity is also a certificate — reciprocal
+pairs are an edge-disjoint packing — and for four of the fourteen graphs it
+proves the connectome above its null with no search on the real side at all.
+
+Second, and this one cuts the other way for once. Thinning changes density,
+so four connectomes can be set at the same connections per cell. Five graphs
+land between 2.38 and 3.06 and their ratios run 0.712, 0.727, 0.846, 1.431
+and 2.159 — a threefold spread at one density, twelve times the 0.116 noise
+floor. The two density trends also have opposite sign: across systems the
+denser sits closer to its null, while thinning any one connectome raises its
+ratio. **The cross-system ordering is therefore not a density artefact**, and
+`NULLMODEL.md`'s reading that the ratio is ordered by density is withdrawn.
+This does not make the ordering biological: the same animal rescored
+thirty-three years apart moves 0.296 at a 10% density mismatch, half the
+cross-phylum gap, so reconstruction remains the confound this file has been
+flagging throughout.
 
 **What survives is the matched difference.** Male minus hermaphrodite, one
 study and one cut, is +0.380, +0.525 and +0.728 at ≥2, ≥3 and ≥5 — same sign

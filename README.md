@@ -238,7 +238,23 @@ hermaphrodite we certify as *below* its null is no longer below it, and
 Cook's is provably above. What survives is the matched difference — male
 minus hermaphrodite is +0.38, +0.53 and +0.73 at ≥2, ≥3 and ≥5, same sign
 throughout and growing. Absolute ratios travel badly between graphs;
-differences between graphs built and cut alike travel well. See
+differences between graphs built and cut alike travel well.
+
+Extending that sweep to the *Drosophila* larva, which starts five times
+denser than any worm here, turned it into something better than a
+limitation. Thinning changes density, so four connectomes can be put at the
+same connections per cell and asked whether they then agree. They do not:
+five graphs land between 2.38 and 3.06 connections per cell with ratios from
+0.712 to 2.159, a threefold spread at one density. And the two density trends
+run opposite — across systems the denser sits closer to its null, while
+thinning any single connectome raises its ratio. **So the cross-system
+ordering is not a density artefact**, which is the first control here that
+supports the headline instead of narrowing it. It is still confounded with
+reconstruction. The sweep also replaced the mechanism: what decides how far a
+connectome's ratio moves is the share of its certified floor that reciprocal
+pairs supply — 80–94% in *C. elegans*, 55–76% in the larva — and in four
+graphs those pairs alone prove the connectome above its null, with no solver
+run on the real side at all. See
 [threshold/README.md](threshold/README.md).
 
 See [HEMIBRAIN.md](HEMIBRAIN.md); `mfas_code/build_hemibrain.py`,

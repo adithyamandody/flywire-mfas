@@ -47,7 +47,12 @@ the three whole-animal *C. elegans* connectomes the same sweep **reverses
 two** — at five synapses the hermaphrodite we certify as below its null is
 not below it, and Cook's is provably above. Irreducible recurrence is a
 property of a nervous system; its ratio to chance is a property of a
-connectome as reconstructed and thresholded. What survives is the matched
+connectome as reconstructed and thresholded. **One control runs the other
+way.** Thinning four connectomes onto a common density leaves their ratios
+spanning a factor of three, and the density trend across systems has the
+opposite sign to the trend within one, so the ordering behind our headline is
+not a density artefact — it is confounded with reconstruction, not with
+density. What survives is the matched
 difference — male minus hermaphrodite, one study and one cut, is +0.38,
 +0.53 and +0.73 at two, three and five synapses — and that, not any absolute
 ratio, is what we ask to be read as a result.
@@ -184,7 +189,10 @@ both its measured density and its measured recurrence at once, so any
 correlation between the two across datasets built to different depths is
 partly an artefact of how hard each group looked. We report the density
 ordering as the best description of the original four and explicitly do not
-offer it as a law.
+offer it as a law. §3.8 tests it directly, by thinning four connectomes onto
+a common density and comparing them there, and it does not hold: at one
+density these ratios span a factor of three, and the trend within a
+connectome runs opposite to the trend across them.
 
 ### 3.3 At a threshold of two synapses, five of these six are less recurrent than their own degree sequences
 
@@ -344,12 +352,13 @@ seven; adult 7's runs 0.963 to 1.969. An earlier draft of §4 asserted that
 the real/null comparison is more robust to the synapse threshold than the raw
 values are, because the null is rebuilt from whatever graph the threshold
 produces. **That is false.** Thinning a graph collapses its null's recurrence
-far faster than its own — real graphs hold six to eight times their nulls'
-reciprocated weight at every density we tested, so the real side keeps its
-short cycles while a sparse random graph runs out of cycles altogether — and
+far faster than its own — a reciprocated pair is a 2-cycle and survives
+thinning, where a sparse random graph runs out of cycles altogether — and
 the ratio climbs steeply. We withdraw the claim in §4, and the ratio is
 reported throughout as a property of a graph as reconstructed and
-thresholded, not of a nervous system.
+thresholded, not of a nervous system. How far it climbs is set by how much
+of a connectome's floor is reciprocity in the first place, which §3.8
+measures and which differs between connectomes by nearly a factor of two.
 
 The last row of this section's first table is a third kind of control.
 NemaNode's White adult and Witvliet's two adults are reconstructions of the
@@ -395,9 +404,16 @@ The excess is not what separates them, though, because the nine graphs of
 §3.4 carry the same excess and mostly finish above their nulls: 15.2% to
 23.8% real against 1.0% to 4.6% in their nulls, four to fifteen times. It
 survives thinning too — a real graph holds six to eight times its nulls'
-reciprocated weight at every density tested in §3.4's control — which is
-precisely why thinning drives the ratio up. The null runs out of cycles as it
-is thinned and the real graph does not.
+reciprocated weight at every density tested in §3.4's control, and the larva
+holds twelve to fifteen times its nulls' at every threshold in §3.8. The
+null runs out of cycles as it is thinned and the real graph does not.
+
+The size of that excess decides nothing, however, and an earlier draft of
+this paper offered it as the mechanism behind §3.4's threshold effect. The
+larva carries the largest excess of any graph here and its ratio moves the
+least of any. What tracks the movement is the share of the certified floor
+that reciprocal pairs supply by themselves — 80 to 94% in every *C. elegans*
+graph and 55 to 76% in the larva — which §3.8 reports.
 
 ### 3.6 How much of this is proved
 
@@ -425,6 +441,16 @@ thinned graphs of the matched-density control. In the control's ten, floor
 meets ceiling in every case, so those real values are exact rather than
 bracketed and the ratios cannot be artefacts of a weak search on the real
 side.
+
+§3.8 adds a cheaper proof of the same shape. A set of distinct reciprocated
+pairs is already a valid cycle packing — the pairs are edge-disjoint — so the
+weight it forces backward is a floor obtained with no search at all, and
+divided by an exhibited null ordering it certifies a lower bound on the
+ratio. That bound alone exceeds 1 for the Cook male at two, three and five
+synapses and for Cook's hermaphrodite at five: four graphs proved above their
+nulls by their reciprocated pairs and nothing else. It is loose wherever a
+connectome's floor is not mostly reciprocity, so failing it is not evidence
+of the opposite.
 
 **A proof of this kind is against the ensemble actually drawn.** Its worst
 case grows with the ensemble, which is why the five developing brains were
@@ -465,6 +491,81 @@ We note what this does *not* show. An ordering by each neuron's out-share of
 its own weight, with no optimisation at all, recovers most of this axis [14].
 The axis confirms the orderings are not nonsense; it is not evidence that the
 optimisation found something a simpler statistic could not.
+
+### 3.8 Density sets this ratio within a connectome and not between connectomes
+
+§3.4 and the sweep in §4 below show that raising the synapse threshold moves
+the real/null ratio a long way. Raising a threshold also lowers a graph's
+density, which turns the sweep into something it was not designed to be: a
+way of putting two connectomes at the same connections per cell and asking
+whether they then agree. We swept the larva to ≥12 synapses for that purpose,
+far past the ≥5 the worms needed, because it starts at 20.01 connections per
+cell and the worms start near 5. Fourteen real graphs across four
+connectomes, five rebuilt nulls each, parity within every row
+(`threshold/README.md`).
+
+**Within a connectome, thinning raises the ratio.** White's hermaphrodite
+runs 0.625 → 0.712 → 1.111 as it goes from 4.44 to 1.89 connections per
+cell; Cook's hermaphrodite 0.872 → 1.431, the male 1.252 → 2.159, the larva
+0.675 → 0.846. The larva is the slow one: across the three thresholds the
+worms were swept at it moves −0.053, inside the 0.116 floor of §3.4 and best
+read as flat, and it turns upward only below about 3 connections per cell,
+rising +0.224 from its minimum.
+
+**Across connectomes at one density, the ratio is unordered.** Five of the
+fourteen graphs fall between 2.38 and 3.06 connections per cell. Their ratios
+run 0.712, 0.727, 0.846, 1.431 and 2.159 — a threefold spread at a single
+density, twelve times the individual-variation floor. Three pairs match
+within 5%:
+
+| | conns/cell | ratio | | conns/cell | ratio | difference |
+|---|---:|---:|---|---:|---:|---:|
+| larva ≥10 | 3.06 | 0.727 | White herm ≥3 | 3.05 | 0.712 | +0.015 |
+| larva ≥12 | 2.44 | 0.846 | Cook herm ≥5 | 2.38 | **1.431** | **+0.585** |
+| White herm ≥2 | 4.44 | 0.625 | Cook male ≥3 | 4.34 | **1.446** | **+0.821** |
+
+One pair agrees to a tenth of the noise floor and two differ by five and
+seven times it.
+
+**The two density trends have opposite sign, which is the point.** Across the
+four original systems of §3.2 the ratio rises with density — 0.64, 0.67,
+0.79, 0.90 at 4.4, 20.0, 41.4 and 81.2 connections per cell — so the denser
+system sits closer to its null. Within a connectome the sweep runs the other
+way: make a graph sparser and its ratio rises, in all four here. No single
+density mechanism produces both. **The cross-system ordering of §3.3 is
+therefore not a density artefact**, which is the one thing the sweeps have
+returned that supports rather than narrows this paper's claims.
+
+What sets the size of the within-connectome move is how much of a graph's
+certified floor is reciprocity to begin with. A set of distinct reciprocated
+pairs is a valid cycle packing with no search behind it, since the pairs are
+edge-disjoint, and it supplies 84%, 85% and 87% of the floor in the three
+*C. elegans* whole animals at ≥2 against 55% in the larva. A connectome whose
+floor is already almost all 2-cycles loses almost nothing to thinning while
+its null collapses; the larva holds nearly half its floor in longer cycles,
+which die with the null's, and it moves only once thinning has driven its own
+share from 55% to 76%. The *excess* of reciprocated weight over the null —
+the quantity an earlier draft of §3.4 offered as the mechanism — predicts
+nothing: the larva's is the largest in the paper at 12.5 to 15.1 times, and
+the larva moves least.
+
+That packing is also a certificate. Reciprocal pairs give a proved lower
+bound on the real graph and an exhibited null ordering a proved upper bound
+on the null, so their quotient is a certified lower bound on the ratio that
+uses no solver on the real side at all. It exceeds 1 for the Cook male at
+every threshold (1.062, 1.120, 1.788) and for the Cook hermaphrodite at ≥5
+(1.088). **Four of these fourteen graphs are provably above their nulls on
+the strength of their reciprocated pairs and nothing else.**
+
+Three limits. No larva graph in the sweep is proved in either direction; the
+≥12 bracket is 0.699 … 1.422 and straddles 1, so the middle row of the table
+above rests on equal-effort ceilings rather than certificates. The larva at
+≥12 retains 1,911 of 2,923 cells, 65%, where the worms retain 84–89% at ≥5.
+And species is confounded with reconstruction in every pair, as everywhere in
+this paper: the same animal rescored thirty-three years apart moves 0.296 at
+a 10% density mismatch, half the cross-phylum difference in the middle row.
+Removing density as the explanation of §3.3 does not install biology in its
+place.
 
 ## 4. Limitations
 
@@ -521,9 +622,11 @@ optimisation found something a simpler statistic could not.
   1.969 and another from 1.078 to 2.103, far further than the raw values
   move, because a thinned random graph loses its cycles faster than a thinned
   real one loses its reciprocity. Every ratio in this paper is therefore a
-  property of a graph as reconstructed and thresholded. Comparing two of them
-  is safe only where reconstruction and density are matched, which is true of
-  the two Cook sexes and of no other pair here.
+  property of a graph as reconstructed and thresholded. Matching density does
+  not repair it: §3.8 puts five of these graphs inside one narrow band of
+  connections per cell and their ratios still span a factor of three.
+  Comparing two of them is safe only where reconstruction and threshold are
+  matched, which is true of the two Cook sexes and of no other pair here.
 - **The same sweep on this paper's own whole-animal rows reverses two of
   them.** Rebuilding the nulls at each threshold rather than re-scoring an
   existing ordering, the three whole-animal *C. elegans* connectomes give:
@@ -569,7 +672,10 @@ optimisation found something a simpler statistic could not.
   should be fitted to this. The real/null ratio is monotone in density across
   the original four and is not across six, and it is not monotone in size
   under either count; with six points, two of them a second reconstruction of
-  a species already present, that is an observation and not a finding. The
+  a species already present, that is an observation and not a finding. §3.8
+  tests the density reading directly by thinning four connectomes onto a
+  common density and finds it fails there — which removes density as an
+  explanation of the ordering without supplying another. The
   nine graphs of §3.4 do not help: they are one brain region of one species,
   eight of them one developmental series, so they add replicates and controls
   rather than systems. Mammalian cortex [13] is the point that would matter.
@@ -754,6 +860,23 @@ claim cannot be delegated to a model.
   the direction of the effect. Their worm network is also the merged
   gap-junction dataset this paper rejects in Methods, which is worth a
   sentence if a referee raises it.
-- **Carried from the audit, still to verify:** the glutamate region confound,
-  and the claim that the companion paper's top-feedback ranking is really a
-  size ranking. Both affect [14], not this paper.
+- **§3.8 is the only control so far that came back in this paper's favour,
+  and it was nearly not run.** The larva looked immune to thresholding across
+  ≥2 to ≥10 and was written up that way for an afternoon. It turns at ≥12;
+  the first reading was wrong because the sweep stopped one step short of the
+  worms' density range. Two things came out of going further. The mechanism
+  earlier drafts of §3.4 and §3.5 gave — a real graph's six-to-eight-fold
+  excess of reciprocated weight over its null — predicts nothing, and is
+  replaced by the share of the certified floor that reciprocity supplies,
+  which differs between connectomes by nearly a factor of two. And matching
+  density does not make two connectomes agree, which removes density as the
+  explanation of §3.3's ordering. Do not let the second be reported as
+  evidence that the ordering is *biological*: reconstruction is confounded
+  with species in every pair, and the same animal rescored moves half as far
+  as the cross-phylum gap.
+- **Carried from the audit, now checked.** `AUDIT.md` closes all three: the
+  glutamate region confound (30.9% backward in the optic lobe against 15.8%
+  in the central brain, which makes the FlyWire/hemibrain disagreement an
+  optic-lobe effect rather than a failed replication), the top-feedback
+  ranking, and the priority question. The first two affect [14], not this
+  paper; the third is the Zhao & Zhou bullet above.
