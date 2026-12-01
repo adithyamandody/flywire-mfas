@@ -180,7 +180,7 @@ whole-animal one (3.81%).
 python3 -I mfas_code/build_cook.py "SI 2 Synapse adjacency matrices.xlsx" \
     "male chem synapse adjacency" mfas_data/cook_male_w2.csv \
     mfas_data/cook_male_ann_w2.tsv 2
-./mfas_code/bound3c mfas_data/cook_male_w2.csv 45 6 1
+./mfas_code/bound3c mfas_data/cook_male_w2.csv 45 6
 python3 -I mfas_code/check_bound.py mfas_data/cook_male_w2.csv cycles.txt
 python3 -I mfas_code/restrict.py mfas_data/cook_male_w2.csv \
     mfas_data/cook_male_ann_w2.tsv shared_cells.txt \

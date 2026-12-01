@@ -76,9 +76,21 @@ below is a recipe, not a guarantee of the identical file. The small
 certificates above complete well inside their budget and do reproduce
 exactly.
 
+**`bound3c` takes two optional arguments, not three.** Its usage line is
+`bound3c graph.csv [seconds] [maxdepth]`. Earlier versions of this file and of
+the run scripts behind several measurements passed a third number, meant as a
+count of 3-cycle passes. **It was never read.** Runs recorded as "depth 6,
+1 pass" and "depth 6, 3 passes" were the same run at depth 6, and the
+observation that extra passes never improved a bound was an artefact of the
+parameter not existing. No certificate is affected: every packing here was
+verified by `check_bound.py` against the graph it packs, and a verified
+packing is a valid floor whatever produced it. What the mistake cost was
+solver time spent on duplicate configurations, and one false lesson about
+tuning. Found and corrected 1 December 2026.
+
 ```
 CYCLEFILE=cycles.txt ./mfas_code/bound3c mfas_data/graph.csv 600 6
-CYCLEFILE=cycles.txt ./mfas_code/bound3c mfas_data/hemibrain_graph.csv 1800 6 3
+CYCLEFILE=cycles.txt ./mfas_code/bound3c mfas_data/hemibrain_graph.csv 1800 6
 ```
 
 The stored hemibrain packing is the second command. Three 1800 s runs with

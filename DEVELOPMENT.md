@@ -362,7 +362,7 @@ is now written that way.
 python3 -I mfas_code/build_witvliet.py witvliet_2020_8.json \
     mfas_data/wv8_w2.csv mfas_data/wv8_ann_w2.tsv 2
 ./mfas_code/solve mfas_data/wv8_w2.csv wv8_ord.csv 20 1
-CYCLEFILE=cyc.txt ./mfas_code/bound3c mfas_data/wv8_w2.csv 30 6 1
+CYCLEFILE=cyc.txt ./mfas_code/bound3c mfas_data/wv8_w2.csv 30 6
 python3 -I mfas_code/rewire.py mfas_data/wv8_w2.csv wv8_n1.csv --seed 1
 ```
 
