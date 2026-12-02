@@ -46,8 +46,10 @@ above their nulls, the newborn at **1.68**, further above than the male was.
 Re-run against the stricter null the newborn reads **0.838 and is proved
 below** — the largest fall we have measured, and unsurprising once its
 certificate is read, since all 24 of its cycles have length 2 and its
-recurrence is purely reciprocity. Five graphs have now been tested that way
-and all five are below; the five that have not should not be relied on. Two
+recurrence is purely reciprocity. **All eight developmental brains and both
+Cook sexes have now been re-measured this way, and every one of them is
+proved below its null**, so no system in this paper is more irreducibly
+recurrent than chance. Two
 of the eight are isogenic adults of the same age: they differ by 0.96 points
 of recurrence and **0.116** in the ratio, one above its null and the other
 below. That is the first error bar this measurement has had, and two
@@ -714,13 +716,30 @@ because the floor it is measured against falls faster than it does. This is
 the one result in this paper that a control has strengthened rather than
 narrowed.
 
-**Scope.** Five graphs have been re-run: both Cook sexes, both isogenic
-adults and the newborn. The five remaining developmental brains of §3.4 and
-the four thresholded graphs of §3.8 have not. Every above-null claim tested
-so far has reversed, and we do not report any of the untested ones as
-above-null. The 0.15 reconstruction shift of §4, measured against the old
-null, has also not been re-measured, so the White/Cook comparison still lacks
-a validated scale even though the sex comparison now has one.
+**The whole developmental series, and a trend we do not report.** All eight
+Witvliet brains have now been re-run. Every one is proved below its null, the
+six previously certified above it included:
+
+| age | ~0 h | ~5 h | ~8 h | ~16 h | ~23 h | ~27 h | ~50 h | ~50 h |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| old null | 1.677 | 1.291 | 1.338 | 1.412 | 1.162 | 1.043 | 0.963 | 1.078 |
+| **new null** | **0.838** | **0.798** | **0.791** | **0.828** | **0.761** | **0.713** | **0.698** | **0.728** |
+
+The new row falls with age, by 0.140 against a 0.030 floor. We do not report
+that as a developmental result, for the same reason §3.4's original trend was
+withdrawn: **across these eight brains age and connections per cell are
+rank-correlated at 1.000**, so nothing computed on this series can separate
+them, and the direction is the one density alone predicts, since thinning
+raises this ratio (§3.8). Density-matching is the control that separates
+them; under the old null it reversed the trend, and it has not been re-run
+under this one.
+
+**Scope.** Ten graphs have been re-run: both Cook sexes and all eight
+developmental brains. Every above-null result in this paper has now been
+tested and every one has reversed. The four thresholded graphs of §3.8 at
+1.4–2.2 have not been re-run, and neither has the 0.15 reconstruction shift
+of §4, so the White/Cook comparison still lacks a validated scale even though
+the sex comparison now has one.
 
 ## 4. Limitations
 
@@ -729,12 +748,11 @@ a validated scale even though the sex comparison now has one.
   strips out the reciprocated pairs that supply 55–94% of every certified
   floor here, and holding them fixed moves the *C. elegans* male from 1.25
   proved above its null to 0.89 proved below — a swing of 0.36, three times
-  the old individual-variation floor, from changing the null alone. Five
-  graphs have been re-run and all five come out below, the two that were
-  proved above included. The remaining above-null figures in this paper — the
-  four developmental brains of §3.4 other than the newborn, and the
-  thresholded ratios of 1.4–2.2 in §3.8 — stand on the weaker null and should
-  be treated as unconfirmed. The ratio's *sign* is a property of the null
+  the old individual-variation floor, from changing the null alone. Ten
+  graphs have been re-run and all ten come out below, every one of the seven
+  previously certified above it included. The thresholded ratios of 1.4–2.2
+  in §3.8 are the only above-null figures left untested and should be treated
+  as unconfirmed. The ratio's *sign* is a property of the null
   model as much as of the animal. The same control cuts the
   individual-variation floor from 0.115 to 0.030, so it also makes this
   measurement considerably more precise than we had reported.

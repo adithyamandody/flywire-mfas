@@ -374,12 +374,12 @@ here. Its committed certificate says why in one line: 24 cycles, all of
 length 2. The newborn's entire irreducible recurrence is its reciprocal
 pairs, so a null without reciprocity could not help but lose to it.
 
-**Still untested.** Four more developmental brains, and four thresholded
-graphs in `threshold/README.md` reading 1.4 to 2.2. Every above-null claim
-tested so far has reversed; none of the rest should be quoted as above-null
-until it has been re-run. The 0.15 reconstruction shift of Control 1 has not
-been re-measured either, so the White/Cook comparison still has no validated
-scale even though the sex comparison now does.
+**The whole developmental series has since been re-run too**, and all eight
+brains are proved below their nulls, the six previously certified above
+included (`DEVELOPMENT.md`). Ten graphs re-run, ten below. **Still untested:**
+the four thresholded graphs in `threshold/README.md` reading 1.4 to 2.2, and
+the 0.15 reconstruction shift of Control 1 — so the White/Cook comparison
+still has no validated scale even though the sex comparison now does.
 
 ## Reproducing
 

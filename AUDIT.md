@@ -224,9 +224,17 @@ further, taking it from 3.3× individual variation to **6.8×**. **Second, the
 other certified above-null claim also reverses**: the Witvliet newborn goes
 from 1.677 proved above to **0.838 proved below**, the largest movement of
 any graph, and its certificate explains it — 24 cycles, all of length 2, so
-its entire recurrence is reciprocity. Five graphs re-run, five below. The
-four developmental brains not yet re-run and the four thresholded graphs at
-1.4–2.2 remain unconfirmed.
+its entire recurrence is reciprocity. **All ten graphs have now been re-run
+— both Cook sexes and all eight Witvliet brains — and all ten are proved
+below their nulls, including every one of the seven this project had
+certified above.** Nothing here is above its null any more. The four
+thresholded graphs at 1.4–2.2 in `threshold/README.md` are the only
+above-null figures left untested.
+
+The new column also falls with age across the eight brains, 0.838 to 0.698,
+which is 4.7 times the new floor — and it is not reported as developmental,
+because age and connections per cell are rank-correlated at **1.000** in this
+series, so nothing computed on it can separate them.
 The audit question this raises, and it is the right one: a control that can
 reverse the sign of the headline comparison should have been run before the
 comparison was published, not after. See `WORM_SEXES.md` and §3.9.

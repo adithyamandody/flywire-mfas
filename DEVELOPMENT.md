@@ -412,15 +412,26 @@ it stood in for; `WORM_SEXES.md` has the argument and the method.
 `rewire.py --keep-reciprocity` holds the reciprocal-pair count and the total
 reciprocated weight exactly fixed.
 
-Three of these eight brains re-run under it, at this file's own budgets
-(`bound3c 30 6`, `solve` 20 s, five nulls each), every packing verified —
-0 lines that are not cycles, 0 connections used beyond their weight:
+**All eight** re-run under it, at this file's own budgets (`bound3c 30 6`,
+`solve` 20 s, five nulls each), every packing verified — 0 lines that are not
+cycles, 0 connections used beyond their weight:
 
-| | old null | **new null** | | fall |
-|---|---:|---:|---|---:|
-| `wv1` newborn, ~0 h | **1.677**, proved above | **0.838** | proved below | **0.839** |
-| `wv7` adult, ~50 h | 0.963 | **0.698** | proved below | 0.265 |
-| `wv8` adult, ~50 h | **1.078**, proved above | **0.728** | proved below | 0.350 |
+| graph | age | conns/cell | old null | **new null** | | fall |
+|---|---|---:|---:|---:|---|---:|
+| `wv1` | ~0 h | 2.17 | **1.677** ↑ | **0.838** | proved below | **0.839** |
+| `wv2` | ~5 h | 2.68 | **1.291** ↑ | **0.798** | proved below | 0.493 |
+| `wv3` | ~8 h | 2.87 | **1.338** ↑ | **0.791** | proved below | 0.547 |
+| `wv4` | ~16 h | 3.27 | **1.412** ↑ | **0.828** | proved below | 0.584 |
+| `wv5` | ~23 h | 3.96 | **1.162** ↑ | **0.761** | proved below | 0.401 |
+| `wv6` | ~27 h | 4.18 | 1.043 | **0.713** | proved below | 0.330 |
+| `wv7` | ~50 h | 5.68 | 0.963 | **0.698** | proved below | 0.265 |
+| `wv8` | ~50 h | 5.82 | **1.078** ↑ | **0.728** | proved below | 0.350 |
+
+↑ marks the six this file previously certified as **above** their nulls.
+**Every one of them reverses, and all eight are now proved below** — the
+proof in each case being an exhibited ordering whose backward weight falls
+under the verified packing floor of all five nulls, margins 12 to 56 units.
+Nothing in this project is above its null any more.
 
 ## The newborn
 
@@ -476,3 +487,35 @@ as density), and nothing here revives it: 0.838 at birth against 0.698 and
 0.728 in the adults is the same direction as before, over three points, with
 density still unmatched between them. It should not be read as a
 developmental result.
+
+## The trend under the new null, and why it still cannot be read as development
+
+The new column falls with age: 0.838 at birth to 0.698 and 0.728 in the
+adults, a spread of **0.140** against an individual-variation floor of 0.030
+— 4.7 times it. Taken at face value that is a developmental result, and the
+temptation to report it is exactly the one this file has already given in to
+once.
+
+It cannot be read that way, and the reason is arithmetic rather than
+judgement:
+
+| | Spearman with the new-null ratio |
+|---|---:|
+| age | **−0.857** |
+| connections per cell | **−0.857** |
+| **age with connections per cell** | **+1.000** |
+
+**Across these eight brains age and density are perfectly rank-correlated.**
+The worm's brain gets denser as it ages, monotonically, with no exceptions in
+this series, so no statistic computed on these eight graphs can separate the
+two — the correlations are identical because the rankings are identical. And
+the direction is the one density alone predicts: `threshold/README.md`
+establishes that thinning a connectome *raises* its ratio, so a denser brain
+sits lower for that reason before biology is considered at all.
+
+The control that can separate them is density-matching, and under the old
+null it was run and the developmental story did not survive it: an adult
+brain cut to a newborn's density sat *further* above its null than the
+newborn did. **That control has not been re-run under this null.** Until it
+is, the column above is eight brains ordered by density that happen also to
+be ordered by age, and this file claims nothing developmental from it.
