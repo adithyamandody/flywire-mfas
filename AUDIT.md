@@ -224,12 +224,19 @@ further, taking it from 3.3× individual variation to **6.8×**. **Second, the
 other certified above-null claim also reverses**: the Witvliet newborn goes
 from 1.677 proved above to **0.838 proved below**, the largest movement of
 any graph, and its certificate explains it — 24 cycles, all of length 2, so
-its entire recurrence is reciprocity. **All ten graphs have now been re-run
-— both Cook sexes and all eight Witvliet brains — and all ten are proved
-below their nulls, including every one of the seven this project had
-certified above.** Nothing here is above its null any more. The four
-thresholded graphs at 1.4–2.2 in `threshold/README.md` are the only
-above-null figures left untested.
+its entire recurrence is reciprocity. **Fourteen graphs have now been re-run
+— both Cook sexes, all eight Witvliet brains and the four thresholded worms
+reading 1.1 or higher — and all fourteen come out below their nulls,
+including every one of the ten this project had certified above.** Nothing in
+this repository is above its null any more.
+
+The threshold sweep goes the same way. About **90%** of the movement
+`threshold/README.md` reports was the null losing its reciprocity: Cook's
+hermaphrodite rose +0.559 from ≥2 to ≥5 and now rises +0.061, the male +0.908
+and now +0.087. The effect survives — the male still climbs monotonically —
+at a tenth the size. And the section proving four graphs above their nulls
+from reciprocal pairs alone is withdrawn outright, since against a null with
+the same pairs that comparison is empty.
 
 The new column also falls with age across the eight brains, 0.838 to 0.698,
 which is 4.7 times the new floor — and it is not reported as developmental,

@@ -238,3 +238,81 @@ invalid cycles and zero over-used connections.
 the denominator and the density together, so a row is comparable with the
 other rows of its own column and with its own counterparts across the sweep,
 never with a figure from a differently thresholded graph.
+
+---
+
+# Nine tenths of this was the null model
+
+*2 December 2026*
+
+Every ratio above compares a thinned connectome with a degree-preserving
+rewiring, which destroys reciprocity. The share-of-floor table above says
+reciprocal pairs supply 80–94% of these graphs' certified floors, so the null
+was missing almost exactly the structure that generates the quantity. A null
+that holds the reciprocal-pair count and the total reciprocated weight fixed
+(`rewire.py --keep-reciprocity`, see `WORM_SEXES.md`) was run on the four
+rows above that read 1.1 or higher, at this sweep's own budget — `solve` 20 s
+× 3 seeds, `bound3c 45 6` — every packing verified, 0 invalid cycles and 0
+over-used connections across all 24.
+
+| | old null | **new null** | | |
+|---|---:|---:|---|---|
+| White 1986 herm, ≥5 | 1.111 | **0.769** | proved below | margin 9 |
+| Cook 2019 herm, ≥5 | **1.431** proved above | **0.751** | proved below | margin 51 |
+| Cook 2019 male, ≥3 | **1.446** proved above | **0.919** | not proved | |
+| Cook 2019 male, ≥5 | **2.159** proved above | **0.980** | not proved | |
+
+**All four fall below 1.** The three that were certified *above* their nulls
+are not above them any more; two of the four are now certified below, and the
+male's two rows sit just under chance with brackets that do not settle the
+direction. Combined with the ten whole graphs in `WORM_SEXES.md` and
+`DEVELOPMENT.md`, **no graph anywhere in this project is above its null** once
+the null is allowed to keep its reciprocity.
+
+## The threshold effect is real, and it is a tenth of what this file reported
+
+| | ≥2 | ≥3 | ≥5 | move |
+|---|---:|---:|---:|---:|
+| Cook herm, old null | 0.872 | 0.921 | 1.431 | **+0.559** |
+| **Cook herm, new null** | **0.690** | — | **0.751** | **+0.061** |
+| Cook male, old null | 1.252 | 1.446 | 2.159 | **+0.908** |
+| **Cook male, new null** | **0.893** | **0.919** | **0.980** | **+0.087** |
+
+**89% and 90% of the threshold movement was the null losing its
+reciprocity**, not the real graph gaining anything. "Every row rises" is the
+headline of this file and it survives — the male still climbs monotonically,
+0.893 → 0.919 → 0.980 — but at a tenth the size, and against the 0.030
+individual-variation floor those residual rises are 2.0× and 2.9×. Real,
+marginal, and no longer the dominant effect in the table.
+
+This was predicted before the run, and the prediction was half wrong. The
+mechanism this file gives for the threshold effect is that a thinned random
+graph runs out of cycles faster than a thinned real graph runs out of
+reciprocity. A null that keeps the reciprocity cannot run out of 2-cycles, so
+the effect should have vanished. It did not: roughly a tenth of it is
+something else, presumably the longer cycles a denser null can still form and
+a thinned one cannot. The mechanism is most of the story, not all of it.
+
+## Reciprocity alone no longer proves anything
+
+The section above headed *"Reciprocity alone proves four of these graphs above
+their nulls"* is **withdrawn**. Its argument compares a packing of the real
+graph's reciprocal pairs against the exhibited ceilings of nulls that have
+almost no reciprocal pairs, giving certified ratios of 1.062, 1.088, 1.120
+and 1.788. Against a null built with the *same* reciprocal pairs that
+argument cannot run at all: both sides hold the same 2-cycles, and the
+comparison is empty. Those four bounds are properties of the old null and not
+of the animals, and they should not be quoted.
+
+What the quantity still measures is real and worth keeping: the share of a
+connectome's certified floor that reciprocal pairs supply unaided, 80–94%
+here and 55–76% in the larva. That number explains *why* the old null's
+ratios moved so far with threshold. It is no longer evidence that any graph
+exceeds chance.
+
+## Not re-run
+
+White ≥2 and ≥3, Cook hermaphrodite ≥3, and the whole larva sweep. None of
+them is an above-null claim — every one reads below 1 under the old null and
+the new null moves graphs down, not up — so nothing here rests on them. The
+larva in particular would need its own 600 s × 2 budget to stay at parity.

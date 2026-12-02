@@ -734,12 +734,38 @@ raises this ratio (§3.8). Density-matching is the control that separates
 them; under the old null it reversed the trend, and it has not been re-run
 under this one.
 
-**Scope.** Ten graphs have been re-run: both Cook sexes and all eight
-developmental brains. Every above-null result in this paper has now been
-tested and every one has reversed. The four thresholded graphs of §3.8 at
-1.4–2.2 have not been re-run, and neither has the 0.15 reconstruction shift
-of §4, so the White/Cook comparison still lacks a validated scale even though
-the sex comparison now has one.
+**The thresholded graphs, and nine tenths of the threshold effect.** The
+four rows of §3.4 and §3.8 reading 1.1 or higher were re-run at the sweep's
+own budget. All four fall below 1 — White ≥5 from 1.111 to **0.769** and Cook
+hermaphrodite ≥5 from 1.431 to **0.751**, both proved below; Cook male ≥3
+from 1.446 to **0.919** and ≥5 from 2.159 to **0.980**, below chance but with
+brackets that do not settle the direction. **No graph in this paper is above
+its null any more.**
+
+The threshold effect itself largely goes with them. Cook's hermaphrodite rose
++0.559 from ≥2 to ≥5 under the old null and rises **+0.061** under this one;
+the male rose +0.908 and now rises **+0.087**. **About 90% of the movement was
+the null losing its reciprocity**, not the real graph gaining anything. The
+effect is not gone — the male still climbs monotonically, 0.893 → 0.919 →
+0.980, and against the 0.030 floor those residual rises are 2.0× and 2.9× —
+but it is a tenth of the size §3.4 reports, and §4's warning about
+thresholding should be read at that scale.
+
+This also withdraws one argument outright. §3.6 proves four graphs above
+their nulls from reciprocal pairs alone, by comparing a packing of those
+pairs against the nulls' exhibited ceilings. Against a null holding the same
+pairs that comparison is empty, and those four certified bounds — 1.062,
+1.088, 1.120, 1.788 — are properties of the old null rather than of the
+animals. The underlying quantity, the share of a certified floor that
+reciprocal pairs supply unaided, remains sound and is what explains the
+threshold effect; it is simply not evidence of exceeding chance.
+
+**Scope.** Fourteen graphs have been re-run: both Cook sexes, all eight
+developmental brains and four thresholded worms. Every above-null result in
+this paper has been tested and every one has reversed. The 0.15 reconstruction
+shift of §4 has not been re-measured, so the White/Cook comparison still lacks
+a validated scale even though the sex comparison now has one, and the larva
+sweep has not been re-run (no row of it is above its null).
 
 ## 4. Limitations
 
@@ -748,11 +774,12 @@ the sex comparison now has one.
   strips out the reciprocated pairs that supply 55–94% of every certified
   floor here, and holding them fixed moves the *C. elegans* male from 1.25
   proved above its null to 0.89 proved below — a swing of 0.36, three times
-  the old individual-variation floor, from changing the null alone. Ten
-  graphs have been re-run and all ten come out below, every one of the seven
-  previously certified above it included. The thresholded ratios of 1.4–2.2
-  in §3.8 are the only above-null figures left untested and should be treated
-  as unconfirmed. The ratio's *sign* is a property of the null
+  the old individual-variation floor, from changing the null alone. Fourteen
+  graphs have been re-run and all fourteen come out below, every one of the
+  ten previously certified above it included, so no result in this paper is
+  above chance. The same null also removes about 90% of §3.4's threshold
+  effect, which was mostly the rewiring losing reciprocity rather than the
+  thinned connectome keeping it. The ratio's *sign* is a property of the null
   model as much as of the animal. The same control cuts the
   individual-variation floor from 0.115 to 0.030, so it also makes this
   measurement considerably more precise than we had reported.
