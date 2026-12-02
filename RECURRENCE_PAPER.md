@@ -1,4 +1,4 @@
-# Five of six nervous systems are wired less recurrently than their own degree sequences require — and the comparison moves with how the connectome was made
+# Nervous systems are wired less recurrently than their own degree sequences require — and the comparison moves with how the connectome was made, and reverses with how the null is built
 
 **Adithya Mandody**, independent researcher.
 Draft, 30 November 2026. Code and data: https://github.com/adithyamandody/flywire-mfas
@@ -22,23 +22,39 @@ carrying its own degree sequence at equal solver effort, **five of the six
 whole nervous systems we measured are less irreducibly recurrent than
 chance**, by ratios of 0.64 to 0.90, although they carry three to fifty-five
 times more weight on reciprocated connections — the structure that most
-directly forces backward weight. **The exception is the *C. elegans* male at
-1.25**, proved rather than estimated: its certified floor exceeds the
-backward weight of an exhibited ordering of every one of its nulls, while the
-hermaphrodite of the same study is at 0.87 with a near-identical null. Zhao
-and Zhou reported this direction for the 297-node *C. elegans* network in
-2016 [16] against a weaker null; we confirm it with a degree-preserving null,
-by weight rather than arc count, with certificates, and at far larger scale.
+directly forces backward weight. The sixth, the *C. elegans* male, read 1.25
+against that null and was the one system proved *above* chance. **It did not
+survive its own control.** A degree-preserving rewiring destroys reciprocity,
+and reciprocated pairs are 2-cycles that supply 55–94% of every certified
+floor here, so the null was missing the main source of what it was being
+compared against. Rebuilt to hold the reciprocal-pair count and the
+reciprocated weight exactly fixed, the male reads **0.89 and is proved
+*below* its null**, the hermaphrodite falls from 0.87 to 0.69, and **the
+exception disappears**: no system we have measured comes out more recurrent
+than chance. Both graphs re-run under the stricter null moved *down*, and the
+other four were already below, but they have not been re-run and we do not
+claim a number for them.
+Zhao and Zhou reported this direction for the 297-node *C. elegans* network
+in 2016 [16] against a weaker null; we confirm it by weight rather than arc
+count, with certificates, and at far larger scale.
 
 **The rest of the paper asks how far that comparison can be trusted, and the
 answer is less far than we assumed.** Nine further graphs — one *C. elegans*
 brain reconstructed eight times across development [18], plus the 1986
 reconstruction of the same volume — put five more nervous systems provably
-above their nulls, the newborn at **1.68**, further above than the male. Two
+above their nulls, the newborn at **1.68**, further above than the male was.
+Re-run against the stricter null the newborn reads **0.838 and is proved
+below** — the largest fall we have measured, and unsurprising once its
+certificate is read, since all 24 of its cycles have length 2 and its
+recurrence is purely reciprocity. Five graphs have now been tested that way
+and all five are below; the five that have not should not be relied on. Two
 of the eight are isogenic adults of the same age: they differ by 0.96 points
 of recurrence and **0.116** in the ratio, one above its null and the other
 below. That is the first error bar this measurement has had, and two
-reconstructions of the same volume differ by twice it. Raising the synapse
+reconstructions of the same volume differ by twice it. **Most of that error
+bar was the null.** Under the reciprocity-preserving null the same two
+animals differ by **0.030** and fall on the same side, so the measurement is
+about four times more reproducible than the old null made it look. Raising the synapse
 threshold is worse again, because thinning costs a null its cycles faster
 than it costs a real graph its reciprocity: an adult brain cut to a
 newborn's density sits **further** above its null than the newborn does, so
@@ -54,8 +70,13 @@ opposite sign to the trend within one, so the ordering behind our headline is
 not a density artefact — it is confounded with reconstruction, not with
 density. What survives is the matched
 difference — male minus hermaphrodite, one study and one cut, is +0.38,
-+0.53 and +0.73 at two, three and five synapses — and that, not any absolute
-ratio, is what we ask to be read as a result.
++0.53 and +0.73 at two, three and five synapses, and **+0.204 against the
+reciprocity-preserving null**, keeping its sign through every control we have
+applied. Measured against the individual-variation floor from the same null,
+0.030, that is **6.8 times** the difference between two genetically identical
+animals, where the old null made it 3.3 times. The difference shrinks and its
+significance nearly doubles, because the floor falls faster than it does.
+That, and not any absolute ratio, is what we ask to be read as a result.
 
 ---
 
@@ -194,26 +215,33 @@ a common density and comparing them there, and it does not hold: at one
 density these ratios span a factor of three, and the trend within a
 connectome runs opposite to the trend across them.
 
-### 3.3 At a threshold of two synapses, five of these six are less recurrent than their own degree sequences
+### 3.3 At a threshold of two synapses, all six are less recurrent than their own degree sequences
 
 The same table, read down its last two columns, gives the result that does
 survive (Figure 1):
 
-| system | real / null | |
-|---|---|---|
-| *C. elegans* herm. (White 1986) | **0.64** | proved below |
-| *C. elegans* herm. (Cook 2019) | 0.87 | |
-| larva | **0.67** | |
-| FlyWire | **0.79** | |
-| hemibrain | **0.90** | |
-| ***C. elegans* male (Cook 2019)** | **1.25** | **proved above** |
+| system | real / null | | reciprocity-preserving null (§3.9) |
+|---|---|---|---|
+| *C. elegans* herm. (White 1986) | **0.64** | proved below | |
+| *C. elegans* herm. (Cook 2019) | 0.87 | | **0.69**, proved below |
+| larva | **0.67** | | |
+| FlyWire | **0.79** | | |
+| hemibrain | **0.90** | | |
+| ***C. elegans* male (Cook 2019)** | 1.25 | ~~proved above~~ | **0.89**, proved below |
 
 Five of the six are less irreducibly recurrent than random graphs built from
-their own degrees, by 10% to 36%. **The sixth is not, and its excess is
-certified rather than estimated.** It is the only whole animal here that goes
-that way — but §3.4 measures nine more *C. elegans* brains, five of which are
-also provably above their nulls and one of which is further above than the
-male is, so this is not a line between one odd connectome and the rest.
+their own degrees, by 10% to 36%. **The sixth read 1.25 and was the one
+system certified above chance — and §3.9 withdraws it.** The null in the
+middle column is a degree-preserving rewiring, which destroys reciprocated
+pairs; those pairs are 2-cycles and supply most of every certified floor
+here, so the null was short of the structure the comparison turns on. Held
+fixed, it reverses the male. Only the two Cook graphs have been re-run that
+way, and both moved down; the other four were already below their nulls and
+the same mechanism predicts they would move down too, but that is a
+prediction and not a measurement. The middle column is
+kept because the rest of this section, and §3.4 and §3.8, are computed
+against that null and are internally consistent with it; the last column is
+what the stricter null says wherever we have run it.
 
 **Read the threshold in the heading as part of the claim.** §4 reports the
 same three whole-animal *C. elegans* graphs re-measured at ≥3 and ≥5
@@ -226,15 +254,20 @@ do. The comparison that does survive re-thresholding is the matched one —
 male against hermaphrodite, same study, same cut — which keeps its sign and
 grows at every threshold tried.
 
-The male matters more than a sixth data point because of what it is not. It
-is not a density effect: the two sexes' null ceilings are 9.86% and 9.89%,
+The male mattered more than a sixth data point because of what it was not,
+and the list is worth keeping because every item on it held. It is not a
+density effect: the two sexes' null ceilings are 9.86% and 9.89%,
 indistinguishable, while their real values are 12.33% and 8.65%. It is not
 a coarse-graining artefact, the one way we already knew this ratio can be
 driven above 1 — aggregating the larva to 93 clusters flips it from 0.67 to
 1.21 — because the male graph is at cell level like every other row. And it
 is not confined to male-specific circuitry: restricted to the 210 cells the
 two sexes share, the male is still above its null at 1.22 and the
-hermaphrodite still at its own, 1.01.
+hermaphrodite still at its own, 1.01. **None of those was the explanation.**
+The explanation was the null itself, and it took a seventh control to find
+it (§3.9). What all three of these tests did establish — that the *difference*
+between the sexes is not density, not coarse-graining and not tail-specific
+circuitry — is untouched, and that difference is what §3.9 leaves standing.
 
 What does reverse under that restriction is the raw comparison. Whole-animal
 the male carries half again the hermaphrodite's irreducible recurrence
@@ -567,8 +600,144 @@ a 10% density mismatch, half the cross-phylum difference in the middle row.
 Removing density as the explanation of §3.3 does not install biology in its
 place.
 
+### 3.9 A null that keeps reciprocity reverses the one system we certified above chance
+
+Every ratio above compares a connectome with a degree-preserving rewiring.
+That rewiring destroys reciprocity: weight on reciprocated connections falls
+from 9.88% to 2–3% in the worm, from 41.94% to 1.7% in hemibrain. A
+reciprocated pair **is** a 2-cycle, and §3.8 measured that reciprocal pairs
+supply 55% to 94% of every certified floor in this paper. The null was
+therefore missing the main source of the quantity it was standing in for, and
+"real against null" was at risk of reporting reciprocity under the name of
+recurrence.
+
+We rebuilt it. `rewire.py --keep-reciprocity` swaps unreciprocated
+connections among themselves, rejecting any swap that would create a pair,
+and re-pairs reciprocal pairs among themselves — {a,b} and {c,e} become
+{a,e} and {c,b}, each of the four connections keeping its own source and
+weight. In-degree, out-degree, out-strength, the weight multiset, the
+reciprocal-pair count and the total reciprocated weight are all preserved
+exactly, and the writer asserts every one of them on the file it has just
+written. Five nulls per graph, real and null through one pipeline at one
+budget, every packing re-verified: 0 lines that are not cycles, 0 connections
+used beyond their weight.
+
+| | old null | **reciprocity-preserving null** |
+|---|---:|---:|
+| *C. elegans* male | **1.25**, proved above | **0.89**, proved below |
+| *C. elegans* hermaphrodite | 0.87 | **0.69**, proved below |
+| male − hermaphrodite | +0.380 | **+0.204** |
+
+Both proofs are two-sided. The male's exhibited ordering reaches 12.245% of
+weight backward while every null's verified packing forces at least 12.300%;
+the hermaphrodite reaches 8.636% against a smallest null floor of 10.550%.
+The male's margin is 6 units of weight and the hermaphrodite's is 192, so one
+is thin and the other is not, but neither rests on an assumption about search
+effort.
+
+**The male is proved below its null, having been proved above it.** The
+direction of that comparison is decided by the null model and not by the
+connectome, and §3.3's exception is withdrawn.
+
+**What the reversal is made of.** Not a collapse of reciprocity's
+importance — the opposite. On the reciprocal pairs alone, which form a valid
+packing needing no search, the male is *above* its null:
+
+| | 2-cycle weight | mean balance within a pair |
+|---|---:|---:|
+| real male | **10.615%** | **0.607** |
+| its five nulls | 8.45–9.09% | 0.501–0.540 |
+
+Where a→b and b→a both exist in the male, the weaker direction carries 61%
+of the stronger, against 52% when the same connections are re-paired at
+random. A pair forces min(w_ab, w_ba) backward, so that **symmetry of
+strength** converts directly into certified recurrence, and on this measure
+alone the male exceeds its null by a factor of 1.22. It loses on everything
+else: with reciprocity identical, the null's packing still contains 174
+cycles of length 4–6 against the male's 38, and reciprocal pairs make up 87%
+of the male's floor against 69% of its nulls'. **The male's irreducible
+recurrence is almost entirely local** — strong, balanced, two-neuron loops
+and little beyond them — while a random graph handed the same reciprocity
+budget spends the remainder on long-range loops the animal does not have.
+
+That is a sharper claim than the one it replaces and it agrees with the rest
+of this paper: nervous systems are locally recurrent and globally less
+recurrent than chance. The male looked like the counterexample; the null was
+the exception.
+
+### The same null applied to the developmental series, and a much smaller error bar
+
+The two isogenic ~50 h adults of §3.4 set every error bar in this paper, and
+the newborn was the furthest above its null of any graph we had. All three
+were re-run under the reciprocity-preserving null at the series' own budgets
+(`bound3c 30 6`, `solve` 20 s), packings verified as before.
+
+| | old null | **reciprocity-preserving null** | |
+|---|---:|---:|---|
+| Witvliet 1, newborn (~0 h) | **1.677**, proved above | **0.838** | proved below |
+| Witvliet 7, adult (~50 h) | 0.963 | **0.698** | proved below |
+| Witvliet 8, adult (~50 h) | **1.078**, proved above | **0.728** | proved below |
+
+**The newborn falls furthest of anything we have measured, by 0.839.** Its
+committed certificate explains why: 24 cycles, every one of length 2. The
+newborn's entire irreducible recurrence — 55 units of 844, floor meeting
+ceiling exactly — *is* its reciprocal pairs and nothing else. Against a null
+with no reciprocity that is guaranteed to look exceptional; against one that
+keeps it, it is not. Five graphs have now been tested this way and **all five
+are proved below their nulls**, including both that were proved above before.
+
+**And the error bar shrinks by a factor of four.** The two isogenic adults —
+same age, same genotype, same laboratory, same method — differed by **0.115**
+under the old null, with one above its null and the other below, which was
+the most troubling number in this paper. Under the reciprocity-preserving
+null they differ by **0.030** and sit on the same side:
+
+| | adult 7 | adult 8 | difference | sign |
+|---|---:|---:|---:|---|
+| old null | 0.963 | 1.078 | **0.115** | opposite |
+| new null | 0.698 | 0.728 | **0.030** | same |
+
+So the old null was not merely shifting this measurement, it was adding noise
+to it: most of what looked like variation between two genetically identical
+animals was the rewiring's own reciprocity lottery. **The quantity is about
+four times more reproducible than we reported.**
+
+That gives the matched sex difference its scale back, and a better one:
+
+| | sex difference | individual-variation floor | ratio |
+|---|---:|---:|---:|
+| old null | +0.380 | 0.115 | 3.3× |
+| **new null** | **+0.204** | **0.030** | **6.8×** |
+
+The difference loses nearly half its size and nearly doubles in significance,
+because the floor it is measured against falls faster than it does. This is
+the one result in this paper that a control has strengthened rather than
+narrowed.
+
+**Scope.** Five graphs have been re-run: both Cook sexes, both isogenic
+adults and the newborn. The five remaining developmental brains of §3.4 and
+the four thresholded graphs of §3.8 have not. Every above-null claim tested
+so far has reversed, and we do not report any of the untested ones as
+above-null. The 0.15 reconstruction shift of §4, measured against the old
+null, has also not been re-measured, so the White/Cook comparison still lacks
+a validated scale even though the sex comparison now has one.
+
 ## 4. Limitations
 
+- **The null model decides the sign, and ours was missing reciprocity.**
+  §3.9 is the sharpest limit in this paper. A degree-preserving rewiring
+  strips out the reciprocated pairs that supply 55–94% of every certified
+  floor here, and holding them fixed moves the *C. elegans* male from 1.25
+  proved above its null to 0.89 proved below — a swing of 0.36, three times
+  the old individual-variation floor, from changing the null alone. Five
+  graphs have been re-run and all five come out below, the two that were
+  proved above included. The remaining above-null figures in this paper — the
+  four developmental brains of §3.4 other than the newborn, and the
+  thresholded ratios of 1.4–2.2 in §3.8 — stand on the weaker null and should
+  be treated as unconfirmed. The ratio's *sign* is a property of the null
+  model as much as of the animal. The same control cuts the
+  individual-variation floor from 0.115 to 0.030, so it also makes this
+  measurement considerably more precise than we had reported.
 - **Dataset effects are nearly half the between-system differences.**
   Restricting our FlyWire ordering to FlyWire's own central brain gives a
   16.27% ceiling for the tissue where hemibrain certifies an 18.96% floor.

@@ -200,3 +200,200 @@ is proved by a committed ordering — `cook_herm_solution.csv` and
 
 Data: Cook et al. 2019, *Nature* 571:63–71, SI 2 (corrected tables at
 wormwiring.org); White et al. 1986 via the OpenWorm Connectome Toolbox.
+
+---
+
+# The male is not above its null. A null that keeps reciprocity reverses it.
+
+*2 December 2026*
+
+Everything above compares each connectome with a **degree-preserving** null
+(`rewire.py`). That null destroys reciprocity: `NULLMODEL.md` measures it
+falling from 9.88% of weight to 2–3% in the worm, and the male's own 31.51%
+would fall just as far. Since a reciprocated pair **is** a 2-cycle, and
+2-cycles supply most of every certified floor in this project, the null was
+missing the main source of the thing being measured. The comparison was
+therefore at risk of reporting reciprocity under the name of recurrence.
+
+`rewire.py --keep-reciprocity` holds it fixed. Unreciprocated connections are
+swapped among themselves and never allowed to create a pair; reciprocal pairs
+are re-paired among themselves, {a,b} + {c,e} → {a,e} + {c,b}, each of the
+four connections keeping its own source and weight. In-degree, out-degree,
+out-strength, the weight multiset, the **pair count and the total reciprocated
+weight** are all preserved exactly; the verifier asserts every one of them and
+`--selftest` covers both modes.
+
+Five such nulls for the Cook male, at the budget used throughout this file —
+`bound3c 45 6` for floors, `springrank` + `ilsg` 120 s seed 1 for ceilings,
+real and null identical. Every packing re-verified by `check_bound.py`:
+0 lines that are not cycles, 0 connections used beyond their weight.
+
+| | floor | | ceiling | |
+|---|---:|---:|---:|---:|
+| **real male** | 1,331 | **12.190%** | 1,337 | **12.245%** |
+| null 1 | 1,378 | 12.620% | 1,500 | 13.738% |
+| null 2 | 1,375 | 12.593% | 1,498 | 13.719% |
+| null 3 | 1,414 | 12.950% | 1,513 | 13.857% |
+| null 4 | 1,343 | 12.300% | 1,479 | 13.545% |
+| null 5 | 1,349 | 12.355% | 1,493 | 13.673% |
+
+**real / null = 0.89**, against 1.25 for the same graph with the same budget
+when the null is allowed to destroy reciprocity.
+
+And it is proved, by the same argument that proved the old result: the male's
+**exhibited ordering reaches 1,337** backward, while **every null's verified
+packing forces at least 1,343**. An achievable value below a proved floor is
+a proof, with no assumption about how hard either side was searched. The
+margin is 6 units of weight — 0.055 points — thin, but both numbers are
+certificates rather than estimates.
+
+**The male is proved *below* its null, having been proved above it.** Which
+direction this comparison runs is decided by the null model, not by the
+connectome.
+
+## Where the reversal comes from
+
+It is not that reciprocity stopped mattering. Measured on the reciprocal
+pairs alone — a valid packing needing no search, since distinct pairs are
+edge-disjoint 2-cycles:
+
+| | 2-cycle weight | of total | mean balance within a pair |
+|---|---:|---:|---:|
+| real male | 1,159 | **10.615%** | **0.607** |
+| nulls 1–5 | 923–993 | 8.45–9.09% | 0.501–0.540 |
+
+The male's reciprocal connections are markedly more **symmetric in strength**
+than chance: where a→b and b→a both exist, the weaker direction carries 61%
+of the stronger, against 52% when the same connections are re-paired at
+random. A pair forces `min(w_ab, w_ba)` backward, so balance converts
+directly into certified recurrence, and on this measure the male is **above**
+its null by a ratio of 1.22.
+
+It loses on everything else. The packings' own composition:
+
+| cycles of length | 2 | 3 | 4 | 5 | 6 | total |
+|---|---:|---:|---:|---:|---:|---:|
+| real male | 267 | 66 | 19 | 13 | 6 | 371 |
+| null 4 | 267 | 57 | 51 | 53 | 70 | 498 |
+
+Identical reciprocity, and the null still finds **174 cycles of length 4–6
+against the male's 38**. Reciprocal pairs supply 87% of the male's floor and
+69% of its nulls'. So the male's irreducible recurrence is almost entirely
+**local**: strong, balanced, two-neuron loops, and remarkably little else.
+Give a random graph the same reciprocity budget and it spends the remainder
+on long-range loops the male does not have.
+
+That is a sharper statement than the one it replaces, and it points the same
+way as the rest of the project: every connectome measured here is less
+globally recurrent than its own wiring statistics demand. The male looked
+like the exception. It was the null that was exceptional.
+
+## What this does and does not touch
+
+- **"The male is above its null" is withdrawn.** It held only against a null
+  that was missing the male's reciprocity.
+- **Both sexes are now below their nulls**, which puts them back with the
+  other four systems. See the next section for the hermaphrodite.
+- **The sex difference survives in sign and loses about half its size.**
+- **Nothing above this line is wrong as reported.** Those numbers are correct
+  for the null they name. What changes is what a reader may conclude from
+  them, and this file should not be read without this section.
+
+## The hermaphrodite, same null, same budget
+
+Five reciprocity-preserving nulls for the Cook hermaphrodite (209 pairs,
+22.54% of weight on reciprocated connections, against the male's 267 and
+31.51%), identical pipeline and budget, every packing verified.
+
+| | floor | | ceiling | |
+|---|---:|---:|---:|---:|
+| **real hermaphrodite** | 852 | **8.496%** | 866 | **8.636%** |
+| null 1 | 1,137 | 11.338% | 1,276 | 12.724% |
+| null 2 | 1,103 | 11.000% | 1,268 | 12.644% |
+| null 3 | 1,058 | 10.550% | 1,180 | 11.767% |
+| null 4 | 1,123 | 11.199% | 1,260 | 12.565% |
+| null 5 | 1,140 | 11.368% | 1,298 | 12.944% |
+
+**real / null = 0.69**, against 0.87 with the reciprocity-destroying null,
+and **proved below** with a margin of 192 units — real ceiling 866 against a
+smallest null floor of 1,058. Where the male's proof was thin at 6 units,
+this one is not close.
+
+## The two sexes together
+
+| | old null (reciprocity destroyed) | new null (reciprocity preserved) |
+|---|---:|---:|
+| *C. elegans* male | **1.25**, proved above | **0.89**, proved below |
+| *C. elegans* hermaphrodite | 0.87 | **0.69**, proved below |
+| **male − hermaphrodite** | **+0.380** | **+0.204** |
+
+Three things, in order of how much they cost.
+
+**1. "The male is above its null" is gone, and it was the null's doing.**
+Not a measurement error and not a weaker effect — a reversal, proved in both
+directions by certificates. Whether this comparison runs above or below 1 is
+decided by which null you pick.
+
+**2. Every connectome measured in this project is now below its null.** The
+male was the one exception and the exception does not survive a null that
+keeps its reciprocity. That is a cleaner statement than the one it replaces:
+brains are locally recurrent and globally less recurrent than chance, and
+the male is no longer a counterexample to it.
+
+**3. The sex difference keeps its sign and loses nearly half its size**,
++0.380 → +0.204. It is still the only comparison here with reconstruction,
+study and threshold all held fixed, and it still points the same way.
+
+**The scale, measured the same way.** +0.204 has to be read against an
+individual-variation floor from the *same* null, so the two isogenic Witvliet
+adults were re-run under it as well (`DEVELOPMENT.md`):
+
+| | adult 7 | adult 8 | difference | sign |
+|---|---:|---:|---:|---|
+| old null | 0.963 | 1.078 | **0.115** | opposite |
+| new null | 0.698 | 0.728 | **0.030** | same |
+
+Two animals of the same age and genotype, scored by one laboratory, differed
+by 0.115 under the old null with one above it and one below. Under this null
+they differ by **0.030** and sit on the same side. Most of that error bar was
+the rewiring's own reciprocity lottery, not biology.
+
+| | sex difference | individual-variation floor | ratio |
+|---|---:|---:|---:|
+| old null | +0.380 | 0.115 | 3.3× |
+| **new null** | **+0.204** | **0.030** | **6.8×** |
+
+**The sex difference shrinks and its significance nearly doubles**, because
+the floor falls faster than it does. This is the one thing in this project
+that a control has strengthened.
+
+**The newborn, the other above-null claim, also falls.** Witvliet 1 reads
+1.677 against the old null — further above it than the male was — and
+**0.838, proved below**, against this one: the largest fall of any graph
+here. Its committed certificate says why in one line: 24 cycles, all of
+length 2. The newborn's entire irreducible recurrence is its reciprocal
+pairs, so a null without reciprocity could not help but lose to it.
+
+**Still untested.** Four more developmental brains, and four thresholded
+graphs in `threshold/README.md` reading 1.4 to 2.2. Every above-null claim
+tested so far has reversed; none of the rest should be quoted as above-null
+until it has been re-run. The 0.15 reconstruction shift of Control 1 has not
+been re-measured either, so the White/Cook comparison still has no validated
+scale even though the sex comparison now does.
+
+## Reproducing
+
+```
+python3 -I mfas_code/rewire.py --selftest
+python3 -I mfas_code/rewire.py mfas_data/cook_male_w2.csv null.csv \
+    --seed 1 --keep-reciprocity
+CYCLEFILE=cycles.txt ./mfas_code/bound3c null.csv 45 6
+python3 -I mfas_code/check_bound.py null.csv cycles.txt
+./mfas_code/springrank null.csv sr.csv 0.01 3000
+./mfas_code/ilsg null.csv ord.csv 120 1 sr.csv 0 8 1 0 0 0 0 2 64 0.04 1 0.3 \
+    0 -1 1 0.3 32 1 0.3 0 12 1 0.3 0 2000 1 0 0
+python3 -I mfas_code/score.py null.csv ord.csv
+```
+
+Seeds 1–5, and `cook_herm_w2.csv` for the other sex. The null graphs are not
+kept, as elsewhere in this project; the recipe and the seeds reproduce them.

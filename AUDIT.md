@@ -202,6 +202,35 @@ ranking is a size ranking and that CT1 is not a feedback cell; and a
 possible prior result on feedback-arc minimisation in the 297-node worm
 network (arXiv:1612.05347) bearing on the priority claim.
 
+**Addendum, 2 December 2026: the male's excess was the null model.**
+The degree-preserving null destroys reciprocity — 9.88% of weight down to
+2–3% in the worm — while reciprocated pairs, being 2-cycles, supply 55–94%
+of every certified floor in this project. A null rebuilt to hold the
+reciprocal-pair count and the reciprocated weight exactly fixed
+(`rewire.py --keep-reciprocity`) moves the Cook male from **1.25 proved
+above** its null to **0.89 proved below** it, and the Cook hermaphrodite from
+0.87 to 0.69. Both directions are certified: the male's exhibited ordering
+reaches 1,337 backward against a smallest verified null floor of 1,343, the
+hermaphrodite's 866 against 1,058. So every connectome in this project is
+below its null after all, and §3.3's exception is withdrawn.
+
+Two consequences this file should carry. **First, the sex difference
+survives and gets stronger.** Re-running the two isogenic Witvliet adults
+under the same null cuts the individual-variation floor from **0.115 to
+0.030** — they differed by 0.115 with opposite signs, and now differ by 0.030
+on the same side, so most of that error bar was the null's own reciprocity
+lottery. The sex difference falls from +0.380 to +0.204 while its floor falls
+further, taking it from 3.3× individual variation to **6.8×**. **Second, the
+other certified above-null claim also reverses**: the Witvliet newborn goes
+from 1.677 proved above to **0.838 proved below**, the largest movement of
+any graph, and its certificate explains it — 24 cycles, all of length 2, so
+its entire recurrence is reciprocity. Five graphs re-run, five below. The
+four developmental brains not yet re-run and the four thresholded graphs at
+1.4–2.2 remain unconfirmed.
+The audit question this raises, and it is the right one: a control that can
+reverse the sign of the headline comparison should have been run before the
+comparison was published, not after. See `WORM_SEXES.md` and §3.9.
+
 ## What survives
 
 - The method: a two-sided certified measurement, with the asymmetry that a

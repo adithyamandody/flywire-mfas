@@ -14,6 +14,12 @@ the same age. That pair is the thing this project has never had: **two
 measurements that ought to give the same answer.** Whatever they differ by is
 the floor under every difference reported anywhere else in this repository.
 
+*(2 December 2026: most of that 0.116 turned out to be the null model. Under
+a null that preserves reciprocity the same two animals differ by **0.030**
+and fall on the same side of it — see the last section of this file. The
+0.116 below is correct for the null it names and is the number the rest of
+this document uses.)*
+
 They differ by **0.96 points of irreducible recurrence and 0.116 in the
 real/null ratio.**
 
@@ -391,3 +397,82 @@ Lichtman JW, Samuel ADT, Zhen M. Connectomes across development reveal
 principles of brain maturation. *Nature* **596**, 257–261 (2021), via
 nemanode.org. White et al. 1986 adult head as distributed by the same viewer,
 with muscle connectivity from the Zhen lab.
+
+
+---
+
+# The error bar was mostly the null model
+
+*2 December 2026*
+
+Every ratio above compares a brain with a degree-preserving rewiring, which
+destroys reciprocity. Reciprocated pairs are 2-cycles and supply most of
+every certified floor here, so that null was missing the main source of what
+it stood in for; `WORM_SEXES.md` has the argument and the method.
+`rewire.py --keep-reciprocity` holds the reciprocal-pair count and the total
+reciprocated weight exactly fixed.
+
+Three of these eight brains re-run under it, at this file's own budgets
+(`bound3c 30 6`, `solve` 20 s, five nulls each), every packing verified —
+0 lines that are not cycles, 0 connections used beyond their weight:
+
+| | old null | **new null** | | fall |
+|---|---:|---:|---|---:|
+| `wv1` newborn, ~0 h | **1.677**, proved above | **0.838** | proved below | **0.839** |
+| `wv7` adult, ~50 h | 0.963 | **0.698** | proved below | 0.265 |
+| `wv8` adult, ~50 h | **1.078**, proved above | **0.728** | proved below | 0.350 |
+
+## The newborn
+
+It falls furthest of any graph in this project, and its own certificate says
+why in one line:
+
+```
+cycles read: 24
+  by length: 2:24
+```
+
+**The newborn's entire irreducible recurrence is 24 reciprocal pairs.**
+55 units of 844, floor meeting ceiling exactly, with no cycle longer than 2
+anywhere in the proof. Against a null built by stripping reciprocity out,
+such a brain cannot help but look exceptional; against one that keeps it,
+it does not. Its pairs are also the most balanced here — the weaker
+direction carries 82% of the stronger, against about 58% in the adults —
+which is what made 1.677 so large and what re-pairing takes away.
+
+## The error bar
+
+| | `wv7` | `wv8` | difference | sign |
+|---|---:|---:|---:|---|
+| old null | 0.963 | 1.078 | **0.115** | opposite |
+| **new null** | **0.698** | **0.728** | **0.030** | same |
+
+Two animals of one genotype and one age, scored by one laboratory with one
+method, differed by 0.115 under the old null — and, worse, fell on opposite
+sides of it, so even the sign of the comparison was unstable between twins.
+Under this null they differ by **0.030** and agree in sign.
+
+**Most of the variation this file reported between isogenic animals was the
+rewiring's own reciprocity lottery, not biology.** The measurement is roughly
+four times more reproducible than the old null made it look, and the headline
+caveat of this document — that two identical worms disagree by more than most
+of the effects being measured — is substantially weakened. It is not gone:
+0.030 is still a floor, and every difference in this project should still be
+quoted against it.
+
+## What it does for the one surviving claim
+
+`WORM_SEXES.md`'s male−hermaphrodite difference falls from +0.380 to +0.204
+under the same null. Against the floor measured the same way it goes from
+**3.3× to 6.8×** individual variation. The difference shrinks; its
+significance nearly doubles, because the floor falls faster than it does.
+
+## What has not been done
+
+`wv2` to `wv6` have not been re-run, so the developmental series under this
+null is three points of eight. The trend the series originally reported was
+already withdrawn (the thinning control in `threshold/README.md` explains it
+as density), and nothing here revives it: 0.838 at birth against 0.698 and
+0.728 in the adults is the same direction as before, over three points, with
+density still unmatched between them. It should not be read as a
+developmental result.

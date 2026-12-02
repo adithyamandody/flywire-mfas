@@ -119,7 +119,20 @@ Raw counts (backward weight; total weight 6,875 / 300,177 / 12,542,949 /
    statement about wiring and the null does not explain it away — but it is
    the opposite sign from "brains accumulate recurrence".
 
-   **This is no longer universal.** On 30 November 2026 two more systems were
+   **It is universal again, and the exception was this null's doing.**
+   *(2 December 2026.)* The null below is built by rewiring, which destroys
+   reciprocity — the table above shows it falling from 9.88% of weight to
+   2–3% in the worm. A reciprocated pair is a 2-cycle, and such pairs supply
+   55–94% of every certified floor in this project, so the null was missing
+   the main source of the quantity being compared. `rewire.py
+   --keep-reciprocity` holds the pair count and the reciprocated weight
+   exactly fixed. Against it the Cook male reads **0.89 and is proved
+   *below*** its null, not 1.25 above; the Cook hermaphrodite falls from 0.87
+   to 0.69. Every connectome measured in this project is below its null once
+   the null is allowed to keep its reciprocity. The paragraph below records
+   what the weaker null said and should be read with `WORM_SEXES.md`.
+
+   **This was no longer universal.** On 30 November 2026 two more systems were
    measured (`WORM_SEXES.md`): the Cook et al. 2019 *C. elegans*
    hermaphrodite at 0.87, and the **male at 1.25 — above its null, and proved
    so**, its certified floor exceeding the exhibited ceiling of every one of
