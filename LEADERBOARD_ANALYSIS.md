@@ -142,5 +142,128 @@ with no merging, each polished independently, and compared with `split.py`.
 If two of our own runs disagree on hundreds of thousands of weight the way
 ours and theirs do, the basin is not unique and a better one may be
 reachable. If they all collapse to 35,551,569 again, the layout our pipeline
-finds is forced, and the gap to the 90.24% ceiling is not something this
-search will close.
+finds is forced, and the gap to the ceiling is not something this
+search will close. *(That ceiling read 90.24% when this was written. The
+packing behind it had timed out; the verified ceiling is 86.979%, so the gap
+is 2.15 points rather than 5.4 — see `BOUND.md`.)*
+
+---
+
+# Overtaken, 28 Nov 2026 (checked 1 Dec)
+
+The improved ordering was sent and posted on **27 November at 35,551,576**,
+which put the board and both papers on the same number for the first time.
+It held the top for one day.
+
+| submitted | name | forward weight | |
+|---|---|---|---|
+| 2026-11-28 | Aram Kim | **35,551,937** | 84.8249% |
+| 2026-11-27 | Adithya Mandody | 35,551,576 | 84.8241% |
+| 2026-11-26 | Jean-René Denoual | 35,544,474 | 84.807% |
+
+The margin is **361 weight — 0.00086% of the graph.** For scale, our own
+search now yields roughly 15 per core per 4 minutes once a basin is
+exhausted (§3 above, and `DIVERSITY.md`), so 361 is about a core-day of
+polish, or one better basin.
+
+**Aram Kim is a new name on this board**, not one of the five lineages
+analysed on 15 November, and there is still no code, paper or method
+write-up from anyone above the Bader entry. The file was downloaded on
+1 December and compared. Our independent scorer gives **exactly 35,551,937**,
+as claimed.
+
+## There are now two lineages, and Kim is in ours
+
+The measure that separated lineages on 15 November is the share of all
+synapse weight whose direction differs between two orderings:
+
+| pair | weight flipping direction | Spearman |
+|---|---|---|
+| Denoual vs Westfall (15 Nov) | 0.16% | 0.997 |
+| **Kim vs ours** | **0.11%** | **0.852** |
+| ours vs Westfall | 3.88% | 0.836 |
+| Kim vs Westfall | 3.89% | — |
+| Kim vs Denoual | 3.89% | 0.779 |
+
+Kim's ordering agrees with ours about which way the edges run more tightly
+than Denoual's agrees with Westfall's, and it is exactly as far from the
+Westfall/Denoual layout as ours is. The top of the board is **two** regions
+of the search space, not one: Westfall → Denoual, and ours ↔ Kim.
+
+## But it is not our file polished
+
+Being a lightly-polished copy leaves a positional fingerprint, and Denoual
+vs Westfall has one: a neuron sits a median of **152** places from where the
+parent put it, Spearman 0.997. Kim vs ours has no such fingerprint — median
+displacement **5,660**, Spearman 0.852, and 81.8% of neurons must move. The
+two files satisfy nearly the same score-relevant constraints while placing
+the neurons that do not constrain each other quite differently.
+
+So the honest statement is narrow. **Kim's solution sits in the same basin
+as ours by the only measure that bears on score, and is not a light polish
+of our posted file.** Our 35,551,576 was posted on 27 November and Kim's
+entry is dated 28 November, so a seeded search was possible in the time; the
+positional evidence is not what seeding looks like, and nothing here
+separates a heavy re-search from our file from an independent arrival at an
+equivalent optimum. We are not in a position to say which, and it does not
+matter to anything this repository claims.
+
+## The gain is diffuse, not a structural idea
+
+Total weight flipping between Kim and ours is 46,567, and 1,378 neurons
+carry half of it. The 20 largest flippers are led by two giant hubs (degree
+5,579 and 5,606, ~120k synapse weight each) that Kim places near 82% where
+we place them near 86% — but summed over those 20 neurons the net is about
+**−21 in our favour**. Kim's +361 is a long tail of small trades, which is
+what more search time in one basin looks like, not a new idea about the
+graph.
+
+## Their file is not sifting-closed; ours is
+
+Single-neuron sifting on Kim's ordering finds **5 improving moves worth +44**
+(35,551,937 → 35,551,981, converged in 3 sweeps). The same program on ours
+finds **zero**, as it did on Westfall's in November. Whatever Kim's search
+is, exhaustive single-neuron sifting is not its last step. Those diagnostic
+copies were deleted and never used. The policy at the top of this file
+applies in full: posted files for analysis only, no seeding, nothing derived
+from them submitted — the +44 included.
+
+## Three neighbourhoods are now measured closed on our best
+
+Asked what it would take to retake the lead, the honest first step was to
+test what our own machinery can still see from 35,551,576:
+
+| neighbourhood | result on our current best |
+|---|---|
+| single-neuron sifting (`mfas`) | **0** improving moves |
+| contiguous block moves, sizes 2–512 (`solve2`) | **0** hits, 44 iterations / 79 kicks / 240 s |
+| island ILS with kicks, hub moves, TopoShuffle, merge | **0** for six consecutive rounds (`runs/overnight11.log`) |
+
+By contrast the same sifting finds +44 on Kim's file in three sweeps. Our
+ordering is a deeper local optimum than theirs under the moves we own — and
+theirs still scores 361 more. The weight Kim found is reachable from within
+0.11% of our layout and **invisible to every neighbourhood we have
+implemented.** That is the whole problem, stated precisely.
+
+It also sets the shape of any estimate. Across the project's history, ten
+successful new move types bought between 5,953 and 44,830 weight (median
+15,462); nine documented attempts bought nothing. Nothing in that history
+ever bought *hundreds*. So the expected outcome of another attempt is not
+"a few hundred, just enough" — it is either zero or several thousand, and
+the 362 needed to retake first is well inside the second case.
+
+## What this costs us: "our basin is exhausted" was wrong
+
+`DIVERSITY.md` concluded that our own basin was exhausted, on the evidence
+that the control arm gained 7 weight in 30 minutes. Kim then took **+361**
+out of a layout 0.11% from ours. At our measured rate of roughly 15 per core
+per 4 minutes that is about a core-day — slow, but not exhausted. The
+correct reading is that our search had **stalled**, not converged, and the
+15 November conclusion that the headroom is in exploration rather than
+polish is weakened: a day of someone else's polish in our own basin beat us.
+
+**It does not touch the bound.** 35,551,937 leaves 902,792 weight — 2.15
+points — below the certified ceiling of 36,454,729. The top four entries now
+sit within 0.02% of the graph of one another while 2.15 points stay provably
+unclaimed by any of them. That is the gap the papers are about, and this
+week's race across the top of the board is a rounding error inside it.

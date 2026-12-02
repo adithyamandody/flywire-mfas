@@ -89,10 +89,11 @@ publishers permit rather than outside it.
 
 ## 6. Optional, afterwards
 
-- **Re-send the leaderboard entry.** The board shows 35,551,497, the
-  ordering emailed on 18 November; the repo's best is 35,551,576. Only the
-  best is kept and submissions are unlimited, so re-sending stops a reader
-  finding two numbers under one name.
+- ~~**Re-send the leaderboard entry.**~~ Done. Sent, and posted on
+  27 November 2026 at 35,551,576, so the board and both papers agree. The
+  entry is no longer first, though: Aram Kim was posted on 28 November at
+  35,551,937, 361 weight above. Re-check the board the morning you post and
+  make sure neither paper claims a position.
 - **A note to Arie Matsliah** at Princeton, who verified the submission
   personally. Two lines: the work behind the entry is now written up, here
   are the links.

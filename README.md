@@ -25,11 +25,14 @@ Challenge: https://codex.flywire.ai/app/mfas_challenge?dataset=fafb
 | + TopoShuffle island search (14 rounds) | 35,512,621 | 84.73% |
 | + overnight 18 Nov: island merge, regional islands, faster solver | 35,551,497 | 84.82% |
 | **This repo, best so far** | **35551576** | **84.824%** |
-| Leaderboard, 2nd (Denoual, 26 Nov 2026) | 35,544,474 | 84.81% |
+| Leaderboard, 1st (Aram Kim, 28 Nov 2026) | 35,551,937 | 84.825% |
 
-Listed first on the challenge leaderboard since 26 November 2026, as
-35,551,497 — the ordering emailed on 18 November, 72 weight below the best
-here.
+Posted on the challenge leaderboard on 27 November 2026 at 35,551,576 — the
+best ordering here, so the board and the papers agree. It stood first for
+one day. On 28 November Aram Kim was posted at 35,551,937, **361 weight
+above it**, and this entry is now second. That margin is 0.00086% of the
+graph, against the 2.15 points that the certified bound below says are
+still unclaimed by anybody.
 
 ## What works
 
@@ -306,7 +309,10 @@ neurons per attempt found half as many as the uncapped search.
   2–512 consecutive neurons). Found +3,000 from a converged optimum in 30 s,
   then stalled; slower than ILS overall. Every gain came from blocks of 2–5;
   blocks ≥96 never helped in ~1,700 tries. The groups that must move together
-  are graph-defined, not contiguous in the order.
+  are graph-defined, not contiguous in the order. **Re-run on the current
+  best (35,551,576) on 1 December 2026: zero.** 44 iterations and 79 kicks in
+  240 s, every block size 2–512, not one improving move. The +3,000 was
+  available at a lower score and is not available now.
 - **Consensus crossover** (`xover.py`, order by mean rank across 2, 4 or 8
   good solutions). Every child polished to 84.21–84.22%, below every parent.
   Good local optima here are further apart than a "big valley" assumes.

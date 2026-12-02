@@ -44,7 +44,11 @@ which also explains the leaderboard: the 811k that the Westfall/Denoual
 lineage captures and we miss is not special, it is one more basin.
 
 The control arm gained **7 weight in 30 minutes** (35,551,569 → 35,551,576),
-confirming our own basin is exhausted. We have not promoted it to
+confirming our own basin is exhausted. *(That last clause is withdrawn as of
+1 December 2026. Aram Kim's 28 November entry scores 35,551,937 from a
+layout only 0.11% from ours — +361 out of the basin this paragraph called
+exhausted. The search had stalled, not converged; see
+`LEADERBOARD_ANALYSIS.md`.)* We have not promoted it to
 `best_solution.csv`: updating the paper, the README and the leaderboard
 entry for 7 weight would create more inconsistency than it removes. The
 ordering is in `runs/div/out6.csv` if it is ever wanted.

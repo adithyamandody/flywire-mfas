@@ -65,11 +65,12 @@ whole argument is that anyone can re-run the checks.
       a preprint pointing at a 404 undercuts exactly that. These two
       decisions are now coupled.
 - [ ] Confirm the licence choice above.
-- [ ] Consider re-sending the improved ordering. The submission is now
-      listed first (26 November 2026) as 35,551,497, while the paper reports
-      35,551,576; submissions are unlimited and only the best is shown, so
-      re-sending would stop a reader finding two numbers under one name. No
-      claim in the paper depends on it.
+- [x] ~~Consider re-sending the improved ordering.~~ Sent, and posted on
+      27 November 2026 at 35,551,576, so the board and the paper now read
+      the same number. **The position changed the next day:** Aram Kim,
+      28 November, 35,551,937, so this entry is second. Re-check the board
+      on the morning you post, and make sure no sentence in either paper
+      claims a position — no claim depends on one.
 
 ## 5. If the form asks about AI use
 

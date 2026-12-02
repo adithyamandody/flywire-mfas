@@ -1,4 +1,4 @@
-# Re-submission email — draft, not sent
+# Re-submission email — sent, posted 27 November 2026
 
 **To:** arie@princeton.edu
 **Subject:** MFAS challenge — improved solution, 35,551,576 (Adithya Mandody)
@@ -65,7 +65,12 @@ Adithya Mandody
 
 ## Notes
 
-- **Do not send until you are happy with it.** I have not sent anything.
+- **Sent.** Verified and posted to the leaderboard on 27 November 2026 at
+  35,551,576. Kept here as the record of what was claimed and how. The
+  ceiling quoted above, 36,620,453 / 87.374%, was the complete-packing bound
+  held at the time; the repository has since reached 36,454,729 / 86.979%,
+  which is stronger. The email understates the result and nothing in it is
+  wrong.
 - The attachment is verified: it decompresses to 136,648 rows and re-scores
   at exactly 35,551,576.
 - If you would rather wait and send once per improvement, the papers' claims
